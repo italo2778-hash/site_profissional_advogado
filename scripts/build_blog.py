@@ -3,8 +3,10 @@
 
 Como publicar um artigo novo:
   1. Edite scripts/posts.json (copie um bloco e preencha os campos).
-  2. Rode:  python3 scripts/build_blog.py
-  3. Faça commit e push das pastas geradas (blog/, sitemap.xml, robots.txt, llms.txt).
+  2. Faça commit e push. O GitHub Actions (.github/workflows/gerar-blog.yml) roda este
+     script com o segredo SITE_EMAIL e publica as pastas geradas (blog/, sitemap.xml,
+     robots.txt, llms.txt).
+  Para gerar no computador: export SITE_EMAIL="seu-email" e rode python3 scripts/build_blog.py
 
 Campos de cada post em posts.json:
   slug         endereço da página (minúsculas, sem acento, com hífens): /blog/SLUG/
@@ -32,7 +34,11 @@ NOME = "Italo Bezerra Advocacia"
 AUTOR = "Italo Bezerra"
 OAB = "OAB/PI 25603"
 WA = "https://wa.me/5586999765214"
-EMAIL = "silvaadvitalo@gmail.com"
+# O e-mail de contato fica fora do código: o GitHub Actions o lê do segredo SITE_EMAIL.
+# Para gerar o blog no computador, defina antes: export SITE_EMAIL="seu-email"
+EMAIL = os.environ.get("SITE_EMAIL", "").strip()
+if not EMAIL:
+    sys.exit("Defina a variável SITE_EMAIL com o e-mail de contato antes de gerar o blog.")
 IG = "https://www.instagram.com/italobezerraadvogado/"
 TT = "https://www.tiktok.com/@italobezerra.advogado"
 IMG_OG = SITE + "/contract-banner.jpg"
@@ -131,7 +137,7 @@ NAV = """<header class="nav">
 RODAPE = """<footer>
   <div class="c">
     <span class="logo">Italo Bezerra Advocacia</span>
-    <p>Direito Bancário, do Consumidor e de Família · OAB/PI 25603 · silvaadvitalo@gmail.com · Atendimento online em todo o Brasil</p>
+    <p>Direito Bancário, do Consumidor e de Família · OAB/PI 25603 · __EMAIL__ · Atendimento online em todo o Brasil</p>
     <p>O conteúdo deste blog tem caráter informativo e educativo. Não constitui aconselhamento jurídico, não cria relação advogado-cliente nem promete resultado. Cada caso exige análise individual.</p>
     <p>© <span id="ano"></span> Italo Bezerra Advocacia</p>
   </div>
@@ -266,7 +272,7 @@ def pagina_post(p, todos):
     <a class="btn bl wpp" href="{wa_post}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
   </div>
 </section>
-{RODAPE.replace("__WA__", wa_post)}
+{RODAPE.replace("__WA__", wa_post).replace("__EMAIL__", EMAIL)}
 {SCRIPT.replace("__EXTRA__", "")}
 </body>
 </html>
@@ -338,7 +344,7 @@ def pagina_lista(posts):
     <a class="btn bl wpp" href="{WA}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
   </div>
 </section>
-{RODAPE.replace("__WA__", WA)}
+{RODAPE.replace("__WA__", WA).replace("__EMAIL__", EMAIL)}
 {SCRIPT.replace("__EXTRA__", extra)}
 </body>
 </html>

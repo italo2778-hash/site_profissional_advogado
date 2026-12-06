@@ -1,0 +1,58 @@
+name: Gerar blog
+
+# Gera as páginas do blog sempre que um artigo novo ou o gerador muda.
+# O e-mail de contato vem do segredo SITE_EMAIL (Settings > Secrets and variables > Actions).
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/posts.json
+      - scripts/build_blog.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: gerar-blog
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir o segredo do e-mail
+        env:
+          SITE_EMAIL: ${{ secrets.SITE_EMAIL }}
+        run: |
+          if [ -z "$SITE_EMAIL" ]; then
+            echo "::error::Cadastre o segredo SITE_EMAIL em Settings > Secrets and variables > Actions. Nada foi publicado."
+            exit 1
+          fi
+
+      - name: Gerar páginas
+        env:
+          SITE_EMAIL: ${{ secrets.SITE_EMAIL }}
+        run: python3 scripts/build_blog.py
+
+      - name: Publicar se algo mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog sitemap.xml robots.txt llms.txt
+          if git diff --cached --quiet; then
+            echo "Nenhuma página mudou."
+            exit 0
+          fi
+          git commit -m "Blog: páginas geradas automaticamente"
+          git push
+
+      - name: Pedir nova publicação ao GitHub Pages
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
