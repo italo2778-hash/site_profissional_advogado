@@ -154,7 +154,7 @@ def paginas(conferir):
         + secao("situacoes", "Situações em que a empresa se reconhece", "Se uma delas é a sua, o primeiro passo é entender o que foi assinado, antes de assinar mais alguma coisa.", situacoes)
         + secao("metodo", "Método em 3 tempos", "Você recebe um plano: o que já foi cobrado, o que fazer agora e como proteger o que você construiu.", metodo_home, alt=True)
         + secao("servicos", "Como posso ajudar sua empresa", "Negociação e gestão do passivo, defesa contra cobranças e execuções, revisão de contratos e juros, planejamento financeiro e proteção patrimonial.", servicos
-                + '<p class="fonte">Também atendo pessoa física em <a href="/financiamento/" style="text-decoration:underline">financiamento de veículo</a> e em outras dívidas bancárias.</p>')
+                + '<p class="fonte">Também atendo pessoa física em <a href="/conta-bloqueada-servidor/" style="text-decoration:underline">conta bloqueada de servidor</a>, <a href="/financiamento/" style="text-decoration:underline">financiamento de veículo</a> e outras dívidas bancárias.</p>')
         + secao("atendimento", "Como funciona o atendimento", "Três passos, nesta ordem.", ATENDIMENTO, alt=True)
         + sobre
         + secao("duvidas", "Perguntas frequentes", "", "__FAQ__")
@@ -327,5 +327,47 @@ def paginas(conferir):
 
 
 def extras(conferir):
-    """Páginas secundárias, acrescentadas nas etapas 2 e 3."""
-    return []
+    """Páginas secundárias (pessoa física). Não mudam o foco da home nem o menu principal."""
+    return [servidor(conferir)]
+
+
+def servidor(conferir):
+    CF = conferir()
+    faq = [
+        ("Minha conta foi bloqueada e o salário caiu nela. O que eu faço?",
+         "<p>Primeiro, descubra de onde veio o bloqueio: ordem de um juiz num processo ou desconto feito pelo próprio banco. Se for ordem judicial, a lei protege o salário e dá um prazo curto, de 5 dias depois da intimação, para provar no processo que o valor bloqueado é salário (art. 854, § 3º, do CPC). Separe o contracheque e o extrato do mês e procure orientação logo.</p>"),
+        ("O consignado tomou minha margem. Tem o que analisar?",
+         "<p>Tem. Dá para conferir se cada desconto no contracheque corresponde a um contrato que você assinou, se a taxa cobrada é a contratada, se entrou cartão consignado sem você pedir e se a soma respeita a margem que a lei do seu órgão permite. O limite da margem muda conforme a lei da União, do estado ou do município.</p>"),
+        ("O salário pode ser penhorado?",
+         f"<p>Em regra, não: o CPC diz que salário e vencimentos são impenhoráveis (art. 833, IV), com exceções, como pensão alimentícia e valores acima de 50 salários mínimos por mês. O STJ já admitiu, em casos excepcionais, a penhora de parte do salário quando sobra o necessário para a pessoa viver (EREsp 1.874.222/DF, 2023). Por isso o que decide é a prova do que você realmente precisa para viver: contas da casa, saúde, escola, outras dívidas. Quem está superendividado normalmente precisa de todo o salário, e isso tem de estar documentado no processo.</p>"),
+        ("E se o próprio banco está descontando da minha conta?",
+         "<p>Depende de o banco credor ser o mesmo onde o salário cai. Ele não pode bloquear a sua conta-salário, mas, conforme o contrato, pode fazer débito automático de parcelas em atraso. Aqui também vale a prova: mostrar que aquele dinheiro era essencial para viver. Junte o contrato, os extratos dos últimos meses e os comprovantes das despesas básicas.</p>"),
+    ]
+    corpo = (hero(
+        "Servidor público · Conta e salário", "Conta bloqueada e salário que cai e não fica?",
+        "Para servidor público com conta bloqueada, salário retido ou margem tomada pelo consignado. Analiso contracheque, extrato e contrato para entender o que pode ser feito.",
+        ["O salário caiu na conta de manhã.", "À tarde, o saldo estava bloqueado.", "E as contas do mês continuam vencendo."],
+        crumb="Conta bloqueada de servidor", secundario=("#juntar", "Ver o que juntar"))
+        + secao("tipos", "De onde vem o bloqueio", "Cada tipo tem um caminho diferente. Saber qual é o seu muda o primeiro passo.",
+                '<div class="g3"><div class="card"><h3>Ordem judicial</h3><p>Um processo de cobrança e um juiz mandando bloquear valores. A lei protege o salário e dá prazo curto para agir.</p></div>'
+                '<div class="card"><h3>Débito do próprio banco</h3><p>O banco onde você recebe debita parcelas em atraso de empréstimo ou cheque especial, conforme o contrato.</p></div>'
+                '<div class="card"><h3>Consignado no contracheque</h3><p>Descontos que tomam a margem e deixam pouco do salário para o mês.</p></div></div>')
+        + secao("tempos", "Seu salário em 3 tempos", "", tempos(
+            ("O que foi assinado?", ["Cada consignado e cartão no contracheque", "Empréstimos e cheque especial na conta", "Processos de cobrança em seu nome"]),
+            ("O que sobra do salário?", ["Valor bloqueado ou retido e a origem", "Prazo para agir no processo", "Contas essenciais do mês"]),
+            ("Qual a ordem certa?", ["Provar o que é essencial para viver", "Pedir a liberação quando couber", "Organizar as dívidas por prioridade", "Recuperar fôlego sem nova dívida no susto"]),
+        ), alt=True)
+        + secao("juntar", "O que juntar", "",
+                checklist("Separe estes documentos", ["Contracheques dos últimos meses", "Extrato da conta onde o salário cai, mostrando o bloqueio", "Contratos de consignado, cartão consignado e empréstimos", "Número do processo ou a intimação, se houver", "Comprovantes das despesas básicas: aluguel, contas, saúde, escola"])
+                + '<div style="height:16px"></div><div class="box al"><h3>O prazo é curto</h3><p>Em bloqueio judicial, a lei dá 5 dias depois da intimação para mostrar que o valor é salário. Não espere o mês virar.</p></div>')
+        + secao("ler", "Leia também", "", ligacao("Artigo", "Bloqueio de conta, salário e valores: o que fazer", ART_BLOQUEIO, "artigo bloqueio")
+                + '<div style="height:12px"></div>' + ligacao("Método", "Como funciona o plano em 3 tempos", "/metodo-3-tempos/", "metodo"), alt=True)
+        + secao("duvidas", "Perguntas sobre conta bloqueada", "", "__FAQ__"))
+    return {
+        "path": "/conta-bloqueada-servidor/", "menu": "Conta bloqueada de servidor", "grupo": "outros", "origem": "página conta bloqueada", "prioridade": "0.7",
+        "title": "Conta bloqueada de servidor público: salário e consignado | Italo Bezerra",
+        "og_title": "Conta bloqueada e salário retido: o que fazer",
+        "description": "Servidor com conta bloqueada, salário retido ou margem tomada pelo consignado? Entenda de onde vem o bloqueio, o prazo para agir e o que juntar.",
+        "servico": "Desbloqueio de conta e salário de servidor público", "faq": faq, "corpo": corpo,
+        "fecho_titulo": "Conta bloqueada? Me conta o que aconteceu",
+    }

@@ -28,5 +28,11 @@
     "titulo": "Método em 3 tempos",
     "resumo": "Passado, presente e futuro: o que já foi cobrado, o que fazer agora e como proteger o que você construiu. Conheça o método de Italo Bezerra para dívida bancária.",
     "prioridade": "0.8"
+  },
+  {
+    "path": "/conta-bloqueada-servidor/",
+    "titulo": "Conta bloqueada de servidor",
+    "resumo": "Servidor com conta bloqueada, salário retido ou margem tomada pelo consignado? Entenda de onde vem o bloqueio, o prazo para agir e o que juntar.",
+    "prioridade": "0.7"
   }
 ]
