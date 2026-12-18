@@ -1,0 +1,82 @@
+<form class="calc-form" id="calcForm" novalidate>
+
+            <div class="calc-mode" role="group" aria-label="Como você quer informar o contrato">
+              <button type="button" data-mode="taxa" aria-pressed="true">Sei a taxa de juros</button>
+              <button type="button" data-mode="parcela" aria-pressed="false">Sei só o valor da parcela</button>
+            </div>
+
+            <div class="calc-grid">
+
+              <div class="calc-field">
+                <label for="cTribunal">Estado do contrato</label>
+                <select id="cTribunal"></select>
+              </div>
+
+              <div class="calc-field">
+                <label for="cMes">Mês e ano da contratação</label>
+                <div class="calc-pair">
+                  <select id="cMes" aria-label="Mês da contratação"></select>
+                  <select id="cAno" aria-label="Ano da contratação"></select>
+                </div>
+              </div>
+
+              <div class="calc-field">
+                <label for="cValor">Valor financiado (R$)</label>
+                <input id="cValor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 45.000">
+              </div>
+
+              <div class="calc-field">
+                <label for="cPrazo">Prazo (nº de parcelas)</label>
+                <input id="cPrazo" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 48">
+              </div>
+
+              <div class="calc-field" data-show="taxa">
+                <label for="cTaxa">Taxa de juros mensal (%)</label>
+                <input id="cTaxa" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2,45">
+                <p class="calc-hint">Está no contrato, como "taxa de juros mensal" ou "% a.m.".</p>
+              </div>
+
+              <div class="calc-field" data-show="parcela" hidden>
+                <label for="cParcela">Valor da parcela (R$)</label>
+                <input id="cParcela" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1.600">
+                <p class="calc-hint">A calculadora descobre a taxa a partir da parcela.</p>
+              </div>
+
+              <div class="calc-field">
+                <label for="cPagas">Parcelas já pagas</label>
+                <input id="cPagas" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 12">
+              </div>
+
+              <div class="calc-field full">
+                <label for="cSeguros">Seguros e tarifas financiados (R$) <small>· opcional</small></label>
+                <input id="cSeguros" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2.500">
+                <p class="calc-hint">Seguro prestamista, tarifa de cadastro, registro e avaliação, quando somados ao valor financiado.</p>
+              </div>
+
+              <div class="calc-field full">
+                <label for="cSituacao">Situação do contrato</label>
+                <select id="cSituacao">
+                  <option value="Em dia">Em dia</option>
+                  <option value="Atrasado">Atrasado</option>
+                  <option value="Negativado">Negativado</option>
+                </select>
+              </div>
+
+              <div class="calc-field full">
+                <div class="calc-checks">
+                  <label><input type="checkbox" id="cNegociou"> Já tentei negociar com o banco</label>
+                  <label><input type="checkbox" id="cRefin"> Contrato refinanciado</label>
+                </div>
+              </div>
+
+            </div>
+          </form>
+
+          <div class="calc-result" id="calcResult" aria-live="polite">
+            <div class="calc-empty">
+              <strong>Preencha os dados do contrato</strong>
+              O resultado aparece aqui e é recalculado a cada alteração.
+            </div>
+          </div>
+
+        

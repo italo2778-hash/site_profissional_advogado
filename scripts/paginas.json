@@ -14,5 +14,13 @@
     "grupo": "empresa",
     "resumo": "Pronampe atrasado, capital de giro que não diminui ou empresa executada pelo banco? Eu analiso o contrato e o extrato da conta PJ e monto o plano para negociar e se defender.",
     "prioridade": "0.9"
+  },
+  {
+    "path": "/financiamento/",
+    "titulo": "Financiamento de veículo",
+    "menu": "Financiamento de veículo",
+    "grupo": "pessoa",
+    "resumo": "Simule em menos de um minuto se a taxa do seu financiamento passou da média do Banco Central. Revisão de contrato e defesa na busca e apreensão, online em todo o Brasil.",
+    "prioridade": "0.9"
   }
 ]

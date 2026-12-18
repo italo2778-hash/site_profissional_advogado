@@ -164,6 +164,7 @@ def form_triagem(origem, divida_padrao=""):
 
 
 SCRIPT = """<script>
+__REVELA__
 document.getElementById("ano").textContent=new Date().getFullYear();
 var dl=function(o){window.dataLayer=window.dataLayer||[];window.dataLayer.push(o)};
 var nv=document.querySelector(".nav"),mb=document.querySelector(".menu-btn");
@@ -178,7 +179,7 @@ document.querySelectorAll("[data-t] .lk").forEach(function(a){a.addEventListener
 document.querySelectorAll("[data-manual]").forEach(function(a){a.addEventListener("click",function(){dl({event:"download_manual"});});});
 // Teste rápido da landing page
 var ts=document.getElementById("teste");
-if(ts)ts.addEventListener("change",function(){var n=ts.querySelectorAll("input:checked").length;ts.querySelector(".res").classList.toggle("on",n>=2);});
+if(ts)ts.addEventListener("change",function(){var n=ts.querySelectorAll("input:checked").length;ts.querySelector(".res").classList.toggle("on",n>=(+ts.dataset.min||2));});
 // Formulário de triagem → WhatsApp
 var fm=document.getElementById("triagem");
 if(fm)fm.addEventListener("submit",function(ev){ev.preventDefault();
@@ -197,6 +198,14 @@ dl({event:"formulario_triagem",perfil:v("perfil"),divida:v("divida"),valor:v("va
 dl({event:"clique_whatsapp",local:"formulario",tema:v("divida")});
 window.open("https://wa.me/__NUM__?text="+encodeURIComponent(l.join("\\n")),"_blank","noopener,noreferrer");});
 </script>"""
+
+
+# Animação de entrada dos blocos ao rolar a página (leve, sem biblioteca)
+REVELA = """(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var els=document.querySelectorAll(".sh,.area,.prob,.steps li,.avisos>div,.nums>div,.caso,.quem,.tri,.conta,.about,.manual,.post,.feat,.faq,.teste:not(.hero .teste),.stats div,.lig,.calc-wrap");
+document.documentElement.classList.add("rv-on");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("rv-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+els.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*60+"ms";io.observe(el)});})();"""
 
 
 def faq_html(perguntas):
@@ -233,6 +242,7 @@ def head(p, url, grafo, robots="index,follow,max-snippet:-1,max-image-preview:la
 {FONTES}
 {GTM_HEAD}
 <link rel="stylesheet" href="/assets/site.css">
+{p.get("extra_head", "")}
 <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False)}
 </script>
@@ -278,7 +288,8 @@ def pagina(p):
 {fecho}
 {rodape()}
 {flutuante(link)}
-{SCRIPT.replace("__NUM__", NUM)}
+{SCRIPT.replace("__NUM__", NUM).replace("__REVELA__", REVELA)}
+{p.get("extra_body", "")}
 </body>
 </html>
 """

@@ -58,7 +58,7 @@ def home():
       <p class="sub">Sou Italo Bezerra. Atendo empresas com Pronampe, capital de giro e execução, e pessoas com financiamento de carro, consignado, cartão e conta bloqueada. Antes de falar em acordo ou processo, eu faço a conta do seu contrato.</p>
       <div class="acts">__BTNWA__<a class="btn bo" href="#contato">Preencher o formulário <span class="ar">→</span></a></div>
     </div>
-    <figure class="foto"><img src="/lawyer-hero.jpg" alt="Italo Bezerra, advogado bancário em Teresina" width="800" height="1000" fetchpriority="high">
+    <figure class="foto"><img src="/assets/img/italo-estudio-escuro.jpg" alt="Italo Bezerra, advogado bancário em Teresina" width="1000" height="1250" fetchpriority="high">
       <figcaption><b>Italo Bezerra</b>OAB/PI 25.603 · Teresina (PI)</figcaption></figure>
   </div>
 </section>
@@ -75,7 +75,7 @@ def home():
   <div class="c">
     {cab("01", "Quem sou", "Prazer, sou o Italo")}
     <div class="about">
-      <img src="/lawyer-hero.jpg" alt="Italo Bezerra no escritório" width="800" height="1000" loading="lazy" decoding="async">
+      <figure class="foto-sobre"><img src="/assets/img/italo-oab.jpg" alt="Italo Bezerra no Núcleo de Apoio ao Consumidor da OAB Piauí" width="1000" height="1250" loading="lazy" decoding="async"></figure>
       <div>
         <div class="tx">
           <p>Sou advogado em Teresina e trabalho com direito bancário. Atendo pequenas empresas e pessoas que estão com dificuldade para pagar o banco, aqui no Piauí e em outros estados, pela internet.</p>
@@ -338,7 +338,7 @@ def pronampe():
     quem = """<section class="sec" id="quem">
   <div class="c">
     <div class="quem">
-      <img src="/lawyer-hero.jpg" alt="Italo Bezerra" width="800" height="1000" loading="lazy">
+      <img src="/assets/img/italo-estudio-claro.jpg" alt="Italo Bezerra" width="1000" height="1250" loading="lazy">
       <div>
         <span class="eb">Quem vai cuidar do seu caso</span>
         <blockquote>Antes de falar em acordo, eu quero saber de onde saiu cada real que o banco está cobrando da sua empresa.</blockquote>
@@ -413,5 +413,179 @@ def pagina_404():
             "description": "Esta página não existe mais.", "corpo": corpo}
 
 
+
+# ---------------------------------------------------------------- FINANCIAMENTO DE VEÍCULO
+def financiamento():
+    import os
+    form_calc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calc_form.html"), encoding="utf-8").read()
+    hero = """<section class="hero lp">
+  <div class="c">
+    <div class="txt">
+      <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> › Financiamento de veículo</nav>
+      <span class="eb">Financiamento de carro ou moto</span>
+      <h1>A parcela do seu financiamento está pesada demais?</h1>
+      <p class="sub">A calculadora compara a taxa do seu contrato com a média do Banco Central no mês em que você assinou. Se passar do limite que o tribunal do seu estado usa, vale revisar. Leva menos de um minuto.</p>
+      <div class="acts"><a class="btn bp" href="#calculadora">Simular meu contrato <span class="ar">→</span></a>__BTNWA__</div>
+    </div>
+    <div class="teste fixo">
+      <h2>O que eu confiro no seu contrato</h2>
+      <ul class="chk">
+        <li>Juros acima da média do Banco Central</li>
+        <li>Tarifa de cadastro, avaliação e registro</li>
+        <li>Seguro prestamista embutido na parcela</li>
+        <li>Cláusulas que encarecem o atraso</li>
+        <li>Falhas na notificação da busca e apreensão</li>
+      </ul>
+    </div>
+  </div>
+</section>"""
+
+    calc = f"""<section class="sec alt" id="calculadora">
+  <div class="c">
+    {cab("01", "Simulação", "Descubra se a taxa do seu contrato passou do limite", "Você precisa do contrato em mãos. A taxa aparece como “taxa de juros mensal” ou “% a.m.”. Se não achar, use o valor da parcela que a calculadora descobre a taxa.")}
+    <div class="calc-wrap"><div class="calc-layout">
+      {form_calc}
+    </div>
+    <p class="calc-method"><strong>Como a conta é feita:</strong> comparo a taxa do contrato com a média oficial do Banco Central para financiamento de veículos no mês da contratação e recalculo as parcelas pela Tabela Price sobre o mesmo valor, com os seguros e tarifas informados. Na maioria dos estados, o tribunal considera abusiva a taxa que passa de uma vez e meia a média. Os valores são uma estimativa. A confirmação vem com a leitura do contrato.</p></div>
+  </div>
+</section>"""
+
+    revisao = f"""<section class="sec" id="revisao">
+  <div class="c">
+    {cab("02", "Revisão", "O que a revisão pode mudar no seu contrato")}
+    <div class="g3">
+      <div class="prob"><span class="q">Parcela</span><h3>Parcela recalculada pela média</h3><p>Quando a taxa passa do limite, o pedido é para recalcular o contrato pela média do Banco Central. A diferença aparece em todas as parcelas que faltam.</p></div>
+      <div class="prob"><span class="q">Devolução</span><h3>O que você pagou a mais</h3><p>O valor cobrado indevidamente pode ser devolvido, e em alguns casos em dobro, como prevê o art. 42 do Código de Defesa do Consumidor.</p></div>
+      <div class="prob"><span class="q">Tarifas e seguros</span><h3>Cobranças que você não pediu</h3><p>Seguro prestamista, tarifa de avaliação e registro somados ao valor financiado. Se não houve escolha ou o serviço não foi prestado, dá para discutir.</p></div>
+      <div class="prob"><span class="q">Atraso</span><h3>Defesa se o banco pedir o carro</h3><p>Na busca e apreensão, a defesa discute os juros, os encargos e a notificação. Se a notificação teve falha, o processo pode nem seguir.</p></div>
+      <div class="prob"><span class="q">Acordo</span><h3>Negociação com a conta pronta</h3><p>Com o cálculo em mãos, você negocia sabendo quanto deve de verdade, e não só o valor que o banco quer receber.</p></div>
+      <div class="prob"><span class="q">Clareza</span><h3>Você entende cada passo</h3><p>Eu explico o que encontrei no contrato, quanto custa cada caminho e qual o risco de cada um. A decisão fica com você.</p></div>
+    </div>
+  </div>
+</section>"""
+
+    busca = f"""<section class="sec dk" id="busca">
+  <div class="c">
+    {cab("03", "Busca e apreensão", "Como funciona a busca e apreensão do carro", "Do primeiro atraso até o leilão, estes são os passos e os prazos da lei.")}
+    {passos([
+        ("Notificação", "A partir da primeira parcela atrasada, o banco já pode mandar a notificação para o endereço do contrato."),
+        ("Ação e liminar", "O banco entra na Justiça e o juiz pode mandar apreender o carro sem ouvir você antes."),
+        ("Apreensão", "O oficial de justiça vai até a sua casa ou o seu trabalho e leva o carro."),
+        ("Pagamento", "A partir da apreensão, você tem 5 dias para pagar a dívida toda, com as parcelas vencidas e as que ainda vão vencer."),
+        ("Defesa", "São 15 dias para apresentar a defesa, em que dá para discutir juros, encargos e falhas na notificação."),
+        ("Leilão", "Se nada for feito, o banco vende o carro. O que faltar da dívida e os custos do leilão ainda podem ser cobrados."),
+    ], "t3")}
+    <div class="split" style="margin-top:48px">
+      <div class="caso claro">
+        <span class="q">Um caso do escritório</span>
+        <h3>O carro de trabalho que o banco pediu de volta</h3>
+        <p>Um carro popular financiado, com parcelas atrasadas. O banco pediu a busca e apreensão e passou a cobrar a dívida inteira, e não só as parcelas em atraso.</p>
+        <p>O cliente chegou antes de o oficial de justiça levar o carro, o que nos deu tempo para analisar o contrato. Encontrei juros excessivos e seguro prestamista embutido, e hoje estamos conduzindo um acordo que cabe na renda dele.</p>
+        <div class="vl"><div><b>R$ 31.476</b><span>cobrado pelo banco na ação</span></div></div>
+        <p style="font-size:13px;opacity:.6">Caso em andamento. Valores alterados para preservar o cliente.</p>
+      </div>
+      <div class="tx" style="color:rgba(255,255,255,.8)">
+        <h3 style="color:#fff;font-size:21px">Quais bancos mais pedem o carro de volta?</h3>
+        <p style="margin-top:12px">Num levantamento que fiz no Piauí, entre setembro e novembro de 2026, os bancos que mais entraram com esse tipo de ação foram o Banco Votorantim (BV), a Aymoré (Santander) e o Banco C6, seguidos de Itaú, Bradesco e Banco Pan.</p>
+        <p>Obs.: o carro ser de trabalho não impede a busca e apreensão no financiamento, porque nele o carro é a garantia do banco. Isso só ajuda como defesa quando o banco cobra um empréstimo sem garantia e tenta penhorar o carro.</p>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    teste = f"""<section class="sec alt" id="teste-rapido">
+  <div class="c">
+    <div class="split">
+      <div>
+        <span class="eb"><b>04</b> Teste rápido</span>
+        <h2>Seu contrato pode ter problema se...</h2>
+        <p class="lead">Marque o que acontece com você. Com um item marcado, já vale uma conversa.</p>
+      </div>
+      <form class="teste" id="teste" data-min="1" onsubmit="return false">
+        <ul>
+          <li><label><input type="checkbox">A dívida só cresce, mesmo pagando</label></li>
+          <li><label><input type="checkbox">Tem seguro que você não pediu</label></li>
+          <li><label><input type="checkbox">Pagou tarifa de cadastro, avaliação ou registro</label></li>
+          <li><label><input type="checkbox">A parcela ficou mais cara do que o combinado</label></li>
+          <li><label><input type="checkbox">Está atrasado e o banco ameaça buscar o carro</label></li>
+          <li><label><input type="checkbox">Refinanciou e a situação piorou</label></li>
+        </ul>
+        <div class="res" aria-live="polite">Vale conferir o seu contrato. Me manda uma mensagem e eu te digo o que olhar primeiro.
+          <a class="btn bw wpp" href="__WA__" target="_blank" rel="noopener noreferrer">__ICONEWA__Quero conferir meu contrato</a></div>
+      </form>
+    </div>
+  </div>
+</section>"""
+
+    quem = """<section class="sec" id="quem">
+  <div class="c">
+    <div class="quem">
+      <img src="/assets/img/italo-terno-claro.jpg" alt="Italo Bezerra, advogado" width="1000" height="1250" loading="lazy">
+      <div>
+        <span class="eb">Quem vai cuidar do seu caso</span>
+        <blockquote>Meu trabalho é fazer você pagar só o que é justo pelo seu carro, e nada além disso.</blockquote>
+        <div class="tags"><span>Italo Bezerra · OAB/PI 25.603</span><span>Pós em Direito do Consumidor</span><span>Atendimento online em todo o Brasil</span></div>
+        <p style="margin-top:16px"><a class="lk" href="/#sobre">Conheça a minha trajetória <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    contato = f"""<section class="sec alt" id="contato">
+  <div class="c ct">
+    <div>
+      <span class="eb"><b>05</b> Primeira análise</span>
+      <h2>O que separar</h2>
+      <ul class="chk">
+        <li>Contrato do financiamento</li>
+        <li>Documento do carro</li>
+        <li>Comprovantes das parcelas pagas</li>
+        <li>Notificações de cobrança que chegaram</li>
+        <li>Cartas da Justiça, se houver</li>
+      </ul>
+      <p style="margin-top:20px;color:var(--t)">Obs.: se o banco não te entregou o contrato, me chame mesmo assim. Eu peço por escrito, porque esse documento pertence a você tanto quanto ao banco.</p>
+    </div>
+    __FORM__
+  </div>
+</section>"""
+
+    faq = f"""<section class="sec" id="faq">
+  <div class="c">
+    {cab("06", "Dúvidas", "Perguntas sobre financiamento")}
+    __FAQ__
+  </div>
+</section>"""
+
+    faq_itens = [
+        ("Atrasei parcelas. Ainda dá para revisar?",
+         "Dá, e quanto antes melhor. Com o contrato em mãos, eu vejo se há juros acima da média e cobranças indevidas, e isso entra na negociação e na defesa se o banco pedir o carro."),
+        ("Se eu entrar com a revisão, posso parar de pagar?",
+         "Não. A revisão sozinha não suspende as parcelas, e se você parar de pagar o banco pode pedir a busca e apreensão. O que se discute é o valor, e cada caso tem a sua estratégia."),
+        ("Juros altos são sempre ilegais?",
+         "Não. A Justiça compara a sua taxa com a média do Banco Central para financiamento de veículos no mês da assinatura. Na maioria dos estados, o limite usado é uma vez e meia essa média. É exatamente essa conta que a calculadora faz."),
+        ("Posso recuperar o que paguei a mais?",
+         "Pode, quando a cobrança foi indevida. Em alguns casos, a devolução é em dobro, pelo art. 42 do Código de Defesa do Consumidor."),
+        ("Meu carro é de trabalho. Isso impede a busca e apreensão?",
+         "Não impede. No financiamento, o carro é a garantia do banco. Ser instrumento de trabalho só ajuda como defesa quando o banco cobra um empréstimo sem garantia e tenta penhorar o carro."),
+        ("Moro em outro estado. Você atende?",
+         "Atendo. O processo é eletrônico e a conversa é por WhatsApp e videochamada, então você não precisa sair de casa."),
+    ]
+
+    corpo = hero + calc + revisao + busca + teste + quem + contato + faq
+    return {
+        "path": "/financiamento/", "menu": "Financiamento de veículo", "grupo": "pessoa", "origem": "página financiamento",
+        "prioridade": "0.9", "divida_padrao": "Financiamento de veículo",
+        "title": "Revisão de financiamento de veículo e busca e apreensão | Italo Bezerra, advogado",
+        "og_title": "A parcela do seu financiamento está pesada demais?",
+        "description": "Simule em menos de um minuto se a taxa do seu financiamento passou da média do Banco Central. Revisão de contrato e defesa na busca e apreensão, online em todo o Brasil.",
+        "servico": "Revisão de financiamento de veículo e defesa em busca e apreensão",
+        "corpo": corpo, "faq": faq_itens,
+        "extra_head": '<link rel="stylesheet" href="/assets/calculadora.css">',
+        "extra_body": '<script src="/assets/calculadora.js" defer></script>',
+        "fecho_titulo": "Não deixe o banco decidir sozinho quanto você paga",
+        "fecho_texto": "Me manda o contrato do financiamento. Eu faço a conta e te mostro o que dá para fazer.",
+    }
+
+
 def paginas():
-    return [home(), pronampe()]
+    return [home(), pronampe(), financiamento()]

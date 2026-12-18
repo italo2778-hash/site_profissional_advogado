@@ -138,6 +138,16 @@ def _paginas():
     return json.load(open(arq, encoding="utf-8")) if os.path.exists(arq) else []
 
 
+def _botao(href):
+    from build_paginas import botao_wa
+    return botao_wa(href)
+
+
+def _revela():
+    from build_paginas import REVELA
+    return REVELA
+
+
 def NAV_HTML():
     from build_paginas import nav
     return nav("/blog/")
@@ -164,6 +174,7 @@ def pagina_servico(p):
 
 
 SCRIPT = """<script>
+__REVELA__
 document.getElementById("ano").textContent=new Date().getFullYear();
 var nv=document.querySelector(".nav"),mb=document.querySelector(".menu-btn");
 function fecha(){nv.classList.remove("open");mb.setAttribute("aria-expanded","false")}
@@ -182,7 +193,7 @@ def jsonld(grafo):
 
 def card(p):
     return (f'<a class="post {CLS.get(p["tipo"], "")}" data-tipo="{e(p["tipo"])}" href="/blog/{p["slug"]}/"><span class="meta">{e(p["tipo"])} · {e(p["tema"])}</span>'
-            f'<h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><span class="meta">{data_br(p["date"])} · {minutos(p)} min</span></a>')
+            f'<h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p><span class="meta">{data_br(p["date"])} · {minutos(p)} min de leitura</span></a>')
 
 
 def pagina_post(p, todos):
@@ -226,7 +237,7 @@ def pagina_post(p, todos):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     toc_html = ""
     if len(toc) >= 4:
-        toc_html = '<nav class="toc" aria-label="Neste texto"><b>Neste texto</b><ol>' + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + "</ol></nav>"
+        toc_html = '<nav class="toc" aria-label="Neste texto"><b>Neste texto</b><ol>' + "".join(f'<li><a href="#{i}">{e(re.sub(r"^\d+\.\s*", "", t))}</a></li>' for i, t in toc) + "</ol></nav>"
     rel = [q for s in p.get("related", []) for q in todos if q["slug"] == s]
     rel_inline = ""
     if rel:
@@ -282,20 +293,20 @@ def pagina_post(p, todos):
 {rel_inline}</div>
 {pagina_servico(p)}
 <p class="ass-post">{ASSINATURA}</p>
-<div class="autor"><img src="/lawyer-hero.jpg" alt="Italo Bezerra, advogado bancário" width="76" height="76" loading="lazy"><p><b>{AUTOR} · {OAB}</b>Advogado bancário em Teresina, com atendimento online em todo o Brasil. Atende pequenas empresas com Pronampe, capital de giro e execução, e pessoas com financiamento, consignado, cartão e conta bloqueada. <a href="/#sobre">Conheça a trajetória do Italo</a>.</p></div>
-<p class="aviso">Este texto tem caráter informativo e não constitui aconselhamento jurídico nem promessa de resultado. A análise de cada caso depende dos documentos e das circunstâncias concretas. Última revisão em {data_br(p["modified"])}.</p>
+<div class="autor"><img src="/assets/img/italo-bandeiras.jpg" alt="Italo Bezerra, advogado bancário" width="76" height="76" loading="lazy"><p><b>{AUTOR} · {OAB}</b>Advogado bancário em Teresina, com atendimento online em todo o Brasil. Atende pequenas empresas com Pronampe, capital de giro e execução, e pessoas com financiamento, consignado, cartão e conta bloqueada. <a href="/#sobre">Conheça a trajetória do Italo</a>.</p></div>
+<p class="aviso">Última revisão em {data_br(p["modified"])}.</p>
 </article>
 </main>
 {mais}
 <section class="end">
   <div class="c">
-    <h2>Seu caso não está no texto?</h2>
-    <p>Antes de qualquer proposta, analiso seu contrato e seu extrato. A conversa é sigilosa e sem julgamento.</p>
-    <a class="btn bl wpp" href="{wa_post}" target="_blank" rel="noopener noreferrer">Me conta o que aconteceu</a>
+    <h2>O seu caso é parecido com esse?</h2>
+    <p>Me conta o que aconteceu. Eu leio o contrato e te digo o que dá para fazer.</p>
+    <div class="acts">{_botao(wa_post)}<a class="btn bo" href="/#contato">Preencher o formulário <span class="ar">→</span></a></div>
   </div>
 </section>
 {RODAPE_HTML(wa_post)}
-{SCRIPT.replace("__EXTRA__", "")}
+{SCRIPT.replace("__EXTRA__", "").replace("__REVELA__", _revela())}
 </body>
 </html>
 """
@@ -307,7 +318,7 @@ def pagina_lista(posts):
     resto = [p for p in posts if p is not destaque]
     mapa = {a: p["slug"] for p in posts for a in p.get("aliases", [])}
     feat = (f'<a class="feat" id="dest" href="/blog/{destaque["slug"]}/"><div class="tx"><span class="meta">Em destaque · {e(destaque["tipo"])} · {e(destaque["tema"])}</span>'
-            f'<h2>{e(destaque["title"])}</h2><p>{e(destaque["summary"])}</p><span class="more">Ler agora</span></div>'
+            f'<h2>{e(destaque["title"])}</h2><p>{e(destaque["summary"])}</p><span class="more">Ler o artigo →</span></div>'
             f'<div class="side"><div><b>{minutos(destaque)}</b><span>minutos de leitura<br>{data_br(destaque["date"])}</span></div></div></a>')
     chips = "".join(f'<button type="button" data-f="{c}" aria-pressed="{str(i == 0).lower()}">{c}</button>' for i, c in enumerate(["Todos"] + [t for t in TIPOS if any(p["tipo"] == t for p in posts)]))
     url = SITE + "/blog/"
@@ -357,18 +368,19 @@ def pagina_lista(posts):
 {GTM_BODY}
 {NAV_HTML().replace("__WA__", WA)}
 <main>
-<section class="bh"><div class="c"><h1>Notas de quem trabalha com banco, contrato e dívida todos os dias.</h1><p>Artigos em linguagem simples sobre dívida com banco, para empresas e para quem depende do salário. Cada texto deixa uma coisa útil para você fazer hoje.</p><div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">{chips}</div></div></section>
+<section class="hero lp bhero"><div class="c"><div class="txt"><nav class="crumb" aria-label="Você está em"><a href="/">Início</a> › Blog</nav><span class="eb">Blog</span><h1>O que eu vejo no dia a dia com banco, contrato e dívida</h1><p class="sub">Textos em linguagem simples para empresas e para quem depende do salário. Cada um deixa uma coisa útil para você fazer hoje, mesmo sem me contratar.</p><div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">{chips}</div></div>
+<figure class="autorh"><img src="/assets/img/italo-oab.jpg" alt="Italo Bezerra" width="1000" height="1250"><figcaption><b>Escrito por Italo Bezerra</b>Advogado bancário · OAB/PI 25.603</figcaption></figure></div></section>
 <section class="sec"><div class="c">{feat}<div class="posts" id="lista" aria-live="polite">{"".join(card(p) for p in resto)}</div><p class="vazio" id="vazio" hidden>Ainda não há publicações neste tipo. Volte em breve.</p></div></section>
 </main>
 <section class="end">
   <div class="c">
-    <h2>Seu caso não está nos textos?</h2>
-    <p>Antes de qualquer proposta, analiso seu contrato e seu extrato. A conversa é sigilosa e sem julgamento.</p>
-    <a class="btn bl wpp" href="{WA}" target="_blank" rel="noopener noreferrer">Me conta o que aconteceu</a>
+    <h2>Não achou o seu caso aqui?</h2>
+    <p>Me conta o que aconteceu. Eu leio o contrato e te digo o que dá para fazer.</p>
+    <div class="acts">{_botao(WA)}<a class="btn bo" href="/#contato">Preencher o formulário <span class="ar">→</span></a></div>
   </div>
 </section>
 {RODAPE_HTML(WA)}
-{SCRIPT.replace("__EXTRA__", extra)}
+{SCRIPT.replace("__EXTRA__", extra).replace("__REVELA__", _revela())}
 </body>
 </html>
 """
@@ -392,7 +404,7 @@ def main():
     paginas = json.load(open(arq_pag, encoding="utf-8")) if os.path.exists(arq_pag) else [{"path": "/", "titulo": "Início", "resumo": "", "prioridade": "1.0"}]
     ultima = max(p["modified"] for p in posts)
     urls = [(SITE + pg["path"], ultima if pg["path"] == "/" else None, pg["prioridade"]) for pg in paginas]
-    urls += [(SITE + "/financiamento/", None, "0.7"), (SITE + "/blog/", ultima, "0.9")]
+    urls += [(SITE + "/blog/", ultima, "0.9")]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p["modified"], "0.8") for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, lm, pr in urls:
@@ -409,7 +421,7 @@ def main():
     ll = f"# {NOME}\n\n> {AUTOR} ({OAB}) é advogado bancário em Teresina (PI), com atendimento online em todo o Brasil. Atende pequenas empresas (Pronampe, capital de giro, defesa em execução) e pessoas com dívida bancária (financiamento de veículo, consignado, cartão, cheque especial, conta bloqueada, golpe do Pix e negativação). Contato: {EMAIL}, WhatsApp +55 86 99976-5214.\n\n"
     ll += "O conteúdo do blog é informativo, em linguagem simples, escrito pelo advogado. Não substitui a análise de um caso concreto.\n\n## Páginas principais\n\n"
     ll += "".join(f'- [{pg["titulo"]}]({SITE}{pg["path"]}): {pg["resumo"]}\n' for pg in paginas)
-    ll += f"- [Simulador de financiamento de veículos]({SITE}/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.\n- [Blog]({SITE}/blog/): artigos sobre dívida bancária de empresas, Pronampe, capital de giro, contratos bancários e golpes.\n\n## Artigos\n\n"
+    ll += f"- [Blog]({SITE}/blog/): artigos sobre dívida bancária de empresas, Pronampe, capital de giro, contratos bancários e golpes.\n\n## Artigos\n\n"
     ll += "".join(f'- [{p["title"]}]({SITE}/blog/{p["slug"]}/): {p["description"]}\n' for p in posts)
     open(os.path.join(RAIZ, "llms.txt"), "w", encoding="utf-8").write(ll)
     print("Geradas", len(posts), "páginas + blog/index.html, sitemap.xml, robots.txt, llms.txt")
