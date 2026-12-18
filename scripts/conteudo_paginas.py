@@ -381,7 +381,7 @@ def carro(conferir):
         ("Vale revisar o contrato de financiamento do veículo?",
          "<p>Vale conferir. A análise olha a taxa de juros contratada e a cobrada, o custo efetivo total (CET), tarifas e seguros embutidos. Se houver cobrança sem base no contrato ou acima do que a Justiça aceita, isso entra na defesa e na negociação. Você pode fazer uma primeira conta no <a href=\"/financiamento/\">simulador de financiamento</a>.</p>"),
         ("O carro é meu instrumento de trabalho. Isso muda alguma coisa?",
-         f"<p>Pode mudar o plano: quando o veículo sustenta a renda da família ou a operação da empresa, protegê-lo vira prioridade na ordem das decisões. Como isso pesa no processo depende do caso.</p>"),
+         "<p>Depende do tipo de dívida. No financiamento com alienação fiduciária, o carro é a própria garantia do contrato, e usar o veículo para trabalhar não impede a busca e apreensão. Já quando a dívida é um empréstimo sem garantia e o banco executa e pede a penhora do carro, provar que ele é instrumento de trabalho é um argumento de defesa, porque a lei protege os bens necessários à profissão (art. 833, V, do CPC). Em qualquer caso, o uso do carro na renda da família muda a ordem das prioridades no plano.</p>"),
     ]
     corpo = (hero(
         "Busca e apreensão · Veículo", "Chegou a notificação e o carro de trabalho está em risco?",
