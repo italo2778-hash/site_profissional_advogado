@@ -82,7 +82,7 @@ def paginas(conferir):
         ("Sou avalista da dívida da empresa. Isso muda o meu risco?",
          "<p>Muda. Quem assina como avalista responde pela dívida junto com a empresa, e o banco pode cobrar o avalista diretamente, inclusive na Justiça. Por isso o aval precisa entrar no plano desde o início: ele define o que está em risco além do caixa da empresa.</p>"),
         ("O banco pode bloquear a conta da empresa?",
-         f"<p>Quando a dívida vira processo de execução, o juiz pode mandar bloquear valores nas contas da empresa e, em alguns casos, dos avalistas. Entender o contrato e o ponto em que a cobrança está é o que permite agir antes.</p>"),
+         "<p>Quando a dívida vira processo de execução, o banco pode pedir ao juiz o bloqueio de valores nas contas da empresa e dos sócios que assinaram como avalistas. Se houver suspeita de fraude, o banco também pode pedir a desconsideração da personalidade jurídica, para alcançar o patrimônio dos sócios. Além disso, alguns contratos trazem cláusulas que permitem ao próprio banco debitar valores da conta da empresa. Entender o contrato e o ponto em que a cobrança está é o que permite agir antes.</p>"),
         ("Negociar significa parar de pagar?",
          "<p>Não existe uma regra geral. Parar de pagar tem consequências: juros de atraso, negativação, execução e bloqueio. Qualquer decisão sobre o que pagar primeiro é individual, tomada no atendimento, com o contrato e o caixa da empresa na mesa.</p>"),
         ("Você atende online? Como funciona o primeiro contato?",
@@ -165,9 +165,9 @@ def paginas(conferir):
     # ------------------------------------------------------------- PRONAMPE
     pron_faq = [
         ("Quais são as regras do Pronampe hoje?",
-         "<p>Pela Lei 13.999/2020, com as mudanças posteriores, o Pronampe é uma linha para microempresas e empresas de pequeno porte, com juros de no máximo a Selic mais 6% ao ano, prazo total de até 72 meses e carência de até 12 meses, e valor de até 30% da receita bruta do ano anterior. O contrato do seu Pronampe pode ter condições diferentes conforme a data em que foi assinado.</p><p class=\"fonte\">Fonte: Lei 13.999/2020, arts. 2º e 3º, texto compilado no Planalto, consultado em 18/12/2026.</p>"),
+         "<p>Pela Lei 13.999/2020, com as mudanças posteriores, o Pronampe é uma linha para microempresas e empresas de pequeno porte, com juros de no máximo a Selic mais 6% ao ano, prazo total de até 72 meses e carência de até 12 meses, e valor de até 30% da receita bruta do ano anterior, com limite de R$ 250 mil por empresa. O contrato do seu Pronampe pode ter condições diferentes conforme a data em que foi assinado.</p><p class=\"fonte\">Fonte: Lei 13.999/2020, arts. 2º e 3º, texto compilado no Planalto, consultado em 18/12/2026.</p>"),
         ("Posso renegociar um Pronampe atrasado?",
-         f"<p>O banco pode propor renegociação, e cada instituição tem sua política. Entre maio e agosto de 2026 uma medida provisória (MP 1.355/2026) abriu condições especiais, mas ela perdeu a validade em 31/08/2026. Quem renegociou nesse período mantém o que contratou. Para pedidos novos, confira com o banco quais regras está aplicando e peça tudo por escrito.</p>"),
+         f"<p>O banco pode propor renegociação, e cada instituição tem sua política. Entre maio e agosto de 2026 uma medida provisória (MP 1.355/2026) abriu condições especiais, mas ela perdeu a validade em 31/08/2026, e o programa voltou às regras de antes: prazo total de até 72 meses e carência de até 12 meses. Quem renegociou nesse período mantém o que contratou. Até 18/12/2026 não houve regra nova de renegociação. Peça ao banco a proposta por escrito.</p>"),
         ("O que acontece se eu não pagar o Pronampe?",
          "<p>O banco segue a cobrança como em qualquer empréstimo: juros de atraso, negativação e, depois, cobrança na Justiça. O Pronampe tem garantia de um fundo público (FGO), mas essa garantia protege o banco: quando o fundo paga o banco, a dívida da empresa continua existindo e segue sendo cobrada.</p>"),
         ("Meu Pronampe tem aval. Quem responde?",
@@ -181,9 +181,9 @@ def paginas(conferir):
         + secao("o-que-e", "O que o Pronampe tem de diferente", "É crédito com regra própria em lei. Por isso, o primeiro passo é saber quais regras valem para o seu contrato.",
                 '<div class="g3">'
                 + '<div class="card"><h3>Juros com teto em lei</h3><p>No máximo a Selic mais 6% ao ano. Quando a Selic sobe, a parcela pode subir junto.</p></div>'
-                + '<div class="card"><h3>Prazo e carência</h3><p>Prazo total de até 72 meses e carência de até 12 meses, conforme a regulamentação e a data do contrato.</p></div>'
+                + '<div class="card"><h3>Prazo, carência e valor</h3><p>Prazo total de até 72 meses, carência de até 12 meses e até 30% da receita bruta do ano anterior, com limite de R$ 250 mil por empresa.</p></div>'
                 + '<div class="card"><h3>Garantia do fundo</h3><p>O FGO garante o banco. Se ele paga o banco, a dívida da empresa continua sendo cobrada.</p></div>'
-                + '</div><p class="fonte">Fonte: Lei 13.999/2020, arts. 2º, 3º, 4º e 6º (texto compilado no Planalto), consultado em 18/12/2026. Regras de contratos antigos podem ser diferentes.</p>')
+                + '</div><p class="fonte">Fonte: Lei 13.999/2020, arts. 2º, 3º, 4º e 6º (texto compilado no Planalto), e regras do programa, consultadas em 18/12/2026. Regras de contratos antigos podem ser diferentes.</p>')
         + secao("tempos", "Seu Pronampe em 3 tempos", "", tempos(
             ("O que foi assinado?", ["Data de contratação e regras daquela época", "Taxa, prazo, carência e CET", "Garantia pessoal e quem assinou"]),
             ("Onde a cobrança está?", ["Parcelas em atraso e há quanto tempo", "Negativação, notificação ou processo", "Quanto o caixa aguenta de verdade"]),
@@ -339,9 +339,9 @@ def servidor(conferir):
         ("O consignado tomou minha margem. Tem o que analisar?",
          "<p>Tem. Dá para conferir se cada desconto no contracheque corresponde a um contrato que você assinou, se a taxa cobrada é a contratada, se entrou cartão consignado sem você pedir e se a soma respeita a margem que a lei do seu órgão permite. O limite da margem muda conforme a lei da União, do estado ou do município.</p>"),
         ("O salário pode ser penhorado?",
-         f"<p>Em regra, não: o CPC diz que salário e vencimentos são impenhoráveis (art. 833, IV), com exceções, como pensão alimentícia e valores acima de 50 salários mínimos por mês. Por isso cada bloqueio precisa ser olhado com o documento na mão.</p>"),
+         f"<p>Em regra, não: o CPC diz que salário e vencimentos são impenhoráveis (art. 833, IV), com exceções, como pensão alimentícia e valores acima de 50 salários mínimos por mês. O STJ já admitiu, em casos excepcionais, a penhora de parte do salário quando sobra o necessário para a pessoa viver (EREsp 1.874.222/DF, 2023). Por isso o que decide é a prova do que você realmente precisa para viver: contas da casa, saúde, escola, outras dívidas. Quem está superendividado normalmente precisa de todo o salário, e isso tem de estar documentado no processo.</p>"),
         ("E se o próprio banco está descontando da minha conta?",
-         f"<p>Aí a análise é outra: depende do que você autorizou no contrato e de quanto do salário está sendo retido. Junte o contrato e os extratos dos últimos meses.</p>"),
+         "<p>Depende de o banco credor ser o mesmo onde o salário cai. Ele não pode bloquear a sua conta-salário, mas, conforme o contrato, pode fazer débito automático de parcelas em atraso. Aqui também vale a prova: mostrar que aquele dinheiro era essencial para viver. Junte o contrato, os extratos dos últimos meses e os comprovantes das despesas básicas.</p>"),
     ]
     corpo = (hero(
         "Servidor público · Conta e salário", "Conta bloqueada e salário que cai e não fica?",
@@ -350,15 +350,15 @@ def servidor(conferir):
         crumb="Conta bloqueada de servidor", secundario=("#juntar", "Ver o que juntar"))
         + secao("tipos", "De onde vem o bloqueio", "Cada tipo tem um caminho diferente. Saber qual é o seu muda o primeiro passo.",
                 '<div class="g3"><div class="card"><h3>Ordem judicial</h3><p>Um processo de cobrança e um juiz mandando bloquear valores. A lei protege o salário e dá prazo curto para agir.</p></div>'
-                '<div class="card"><h3>Desconto do próprio banco</h3><p>O banco onde você recebe retém valores para pagar empréstimo ou cheque especial.</p></div>'
+                '<div class="card"><h3>Débito do próprio banco</h3><p>O banco onde você recebe debita parcelas em atraso de empréstimo ou cheque especial, conforme o contrato.</p></div>'
                 '<div class="card"><h3>Consignado no contracheque</h3><p>Descontos que tomam a margem e deixam pouco do salário para o mês.</p></div></div>')
         + secao("tempos", "Seu salário em 3 tempos", "", tempos(
             ("O que foi assinado?", ["Cada consignado e cartão no contracheque", "Empréstimos e cheque especial na conta", "Processos de cobrança em seu nome"]),
             ("O que sobra do salário?", ["Valor bloqueado ou retido e a origem", "Prazo para agir no processo", "Contas essenciais do mês"]),
-            ("Qual a ordem certa?", ["Pedir a liberação quando couber", "Organizar as dívidas por prioridade", "Recuperar fôlego sem nova dívida no susto"]),
+            ("Qual a ordem certa?", ["Provar o que é essencial para viver", "Pedir a liberação quando couber", "Organizar as dívidas por prioridade", "Recuperar fôlego sem nova dívida no susto"]),
         ), alt=True)
         + secao("juntar", "O que juntar", "",
-                checklist("Separe estes documentos", ["Contracheques dos últimos meses", "Extrato da conta onde o salário cai, mostrando o bloqueio", "Contratos de consignado, cartão consignado e empréstimos", "Número do processo ou a intimação, se houver", "Notificações e mensagens do banco"])
+                checklist("Separe estes documentos", ["Contracheques dos últimos meses", "Extrato da conta onde o salário cai, mostrando o bloqueio", "Contratos de consignado, cartão consignado e empréstimos", "Número do processo ou a intimação, se houver", "Comprovantes das despesas básicas: aluguel, contas, saúde, escola"])
                 + '<div style="height:16px"></div><div class="box al"><h3>O prazo é curto</h3><p>Em bloqueio judicial, a lei dá 5 dias depois da intimação para mostrar que o valor é salário. Não espere o mês virar.</p></div>')
         + secao("ler", "Leia também", "", ligacao("Artigo", "Bloqueio de conta, salário e valores: o que fazer", ART_BLOQUEIO, "artigo bloqueio")
                 + '<div style="height:12px"></div>' + ligacao("Método", "Como funciona o plano em 3 tempos", "/metodo-3-tempos/", "metodo"), alt=True)
