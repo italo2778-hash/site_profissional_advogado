@@ -6,12 +6,19 @@ O conteúdo do blog é informativo, em linguagem simples, escrito pelo advogado.
 
 ## Páginas principais
 
-- [Escritório](https://www.italobezerraadvogado.com.br/): áreas de atuação, diretrizes de atendimento e contato.
-- [Revisão de financiamento de veículos](https://www.italobezerraadvogado.com.br/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.
-- [Blog](https://www.italobezerraadvogado.com.br/blog/): artigos sobre crédito, contratos bancários, superendividamento e golpes.
+- [Início](https://www.italobezerraadvogado.com.br/): Dívida da empresa com o banco, Pronampe atrasado ou capital de giro pesando no caixa? Análise de contrato e extrato antes de qualquer proposta. Online em todo o Brasil.
+- [Pronampe](https://www.italobezerraadvogado.com.br/pronampe/): Parcela do Pronampe atrasada ou proposta do banco para assinar? Entenda as regras do seu contrato, o que juntar e os cenários. Análise de contrato e extrato antes de qualquer proposta.
+- [Capital de giro](https://www.italobezerraadvogado.com.br/capital-de-giro/): Capital de giro renovado várias vezes e a dívida não diminui? Descubra quanto a empresa já pagou antes de assinar de novo. Advogado bancário, online em todo o Brasil.
+- [Defesa em execução bancária](https://www.italobezerraadvogado.com.br/defesa-execucao-bancaria/): Empresa executada pelo banco, com risco de bloqueio da conta e penhora de bens? Entenda o processo, o que juntar e como organizar defesa e negociação.
+- [Método em 3 tempos](https://www.italobezerraadvogado.com.br/metodo-3-tempos/): Passado, presente e futuro: o que já foi cobrado, o que fazer agora e como proteger o que você construiu. Conheça o método de Italo Bezerra para dívida bancária.
+- [Simulador de financiamento de veículos](https://www.italobezerraadvogado.com.br/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.
+- [Blog](https://www.italobezerraadvogado.com.br/blog/): artigos sobre dívida bancária de empresas, Pronampe, capital de giro, contratos bancários e golpes.
 
 ## Artigos
 
+- [Pronampe atrasado: o que conferir no contrato antes de renegociar](https://www.italobezerraadvogado.com.br/blog/pronampe-atrasado-o-que-conferir-antes-de-renegociar/): Parcela do Pronampe atrasada? Veja as regras da lei, o que conferir no contrato e na proposta do banco e quais documentos juntar antes de assinar.
+- [Capital de giro renovado várias vezes: como saber quanto a empresa já pagou](https://www.italobezerraadvogado.com.br/blog/capital-de-giro-renovado-quanto-a-empresa-ja-pagou/): Renovou o capital de giro mais de uma vez e a dívida não baixa? Veja como montar a linha do tempo dos contratos e descobrir o custo real antes de renovar de novo.
+- [Método em 3 tempos: como organizar as dívidas da empresa com o banco](https://www.italobezerraadvogado.com.br/blog/metodo-3-tempos-organizar-dividas-da-empresa-com-banco/): Passado, presente e futuro: um jeito de organizar Pronampe, capital de giro, cheque especial e cartão da empresa antes de negociar com o banco.
 - [Dívidas do MEI e da pequena empresa: os programas que podem ajudar](https://www.italobezerraadvogado.com.br/blog/renegociar-dividas-mei-pequena-empresa-desenrola-pronampe-procred/): Desenrola MEI para dívidas com o governo de até R$ 20 mil, com adesão até 29/01/2027, e as linhas do Pronampe e do ProCred 360 para renegociar dívidas com o banco.
 - [Juros do cartão e do cheque especial: o que a lei limita hoje](https://www.italobezerraadvogado.com.br/blog/juros-cartao-rotativo-cheque-especial-limite-lei/): Entenda o teto de 100% para juros do rotativo e do parcelamento da fatura e o limite de 8% ao mês no cheque especial: desde quando valem e como conferir.
 - [Como assinar um documento pelo gov.br no celular: passo a passo com vídeo](https://www.italobezerraadvogado.com.br/blog/como-assinar-documento-pelo-gov-br/): Veja como assinar contratos e procurações pelo gov.br no celular, de graça: conta prata ou ouro, código no app, download e vídeo tela por tela.
