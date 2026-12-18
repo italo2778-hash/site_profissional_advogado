@@ -364,7 +364,12 @@ def main():
     # listagem
     open(os.path.join(RAIZ, "blog", "index.html"), "w", encoding="utf-8").write(pagina_lista(posts))
     # sitemap
-    urls = [(SITE + "/", max(p["modified"] for p in posts), "1.0"), (SITE + "/financiamento/", None, "0.8"), (SITE + "/blog/", max(p["modified"] for p in posts), "0.9")]
+    # páginas comerciais geradas por scripts/build_paginas.py (lista em scripts/paginas.json)
+    arq_pag = os.path.join(RAIZ, "scripts", "paginas.json")
+    paginas = json.load(open(arq_pag, encoding="utf-8")) if os.path.exists(arq_pag) else [{"path": "/", "titulo": "Início", "resumo": "", "prioridade": "1.0"}]
+    ultima = max(p["modified"] for p in posts)
+    urls = [(SITE + pg["path"], ultima if pg["path"] == "/" else None, pg["prioridade"]) for pg in paginas]
+    urls += [(SITE + "/financiamento/", None, "0.7"), (SITE + "/blog/", ultima, "0.9")]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p["modified"], "0.8") for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, lm, pr in urls:
@@ -380,7 +385,8 @@ def main():
     # llms.txt
     ll = f"# {NOME}\n\n> Escritório de advocacia de {AUTOR} ({OAB}), com atuação em Direito Bancário, do Consumidor e de Família. Atendimento online em todo o Brasil. Contato: {EMAIL}, WhatsApp +55 86 99976-5214.\n\n"
     ll += "O conteúdo do blog é informativo, em linguagem simples, escrito pelo advogado. Não substitui a análise de um caso concreto.\n\n## Páginas principais\n\n"
-    ll += f"- [Escritório]({SITE}/): áreas de atuação, diretrizes de atendimento e contato.\n- [Revisão de financiamento de veículos]({SITE}/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.\n- [Blog]({SITE}/blog/): artigos sobre crédito, contratos bancários, superendividamento e golpes.\n\n## Artigos\n\n"
+    ll += "".join(f'- [{pg["titulo"]}]({SITE}{pg["path"]}): {pg["resumo"]}\n' for pg in paginas)
+    ll += f"- [Simulador de financiamento de veículos]({SITE}/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.\n- [Blog]({SITE}/blog/): artigos sobre dívida bancária de empresas, Pronampe, capital de giro, contratos bancários e golpes.\n\n## Artigos\n\n"
     ll += "".join(f'- [{p["title"]}]({SITE}/blog/{p["slug"]}/): {p["description"]}\n' for p in posts)
     open(os.path.join(RAIZ, "llms.txt"), "w", encoding="utf-8").write(ll)
     print("Geradas", len(posts), "páginas + blog/index.html, sitemap.xml, robots.txt, llms.txt")

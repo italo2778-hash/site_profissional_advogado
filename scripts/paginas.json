@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/",
+    "titulo": "Início",
+    "resumo": "Dívida da empresa com o banco, Pronampe atrasado ou capital de giro pesando no caixa? Análise de contrato e extrato antes de qualquer proposta. Online em todo o Brasil.",
+    "prioridade": "1.0"
+  },
+  {
+    "path": "/pronampe/",
+    "titulo": "Pronampe",
+    "resumo": "Parcela do Pronampe atrasada ou proposta do banco para assinar? Entenda as regras do seu contrato, o que juntar e os cenários. Análise de contrato e extrato antes de qualquer proposta.",
+    "prioridade": "0.9"
+  },
+  {
+    "path": "/capital-de-giro/",
+    "titulo": "Capital de giro",
+    "resumo": "Capital de giro renovado várias vezes e a dívida não diminui? Descubra quanto a empresa já pagou antes de assinar de novo. Advogado bancário, online em todo o Brasil.",
+    "prioridade": "0.9"
+  },
+  {
+    "path": "/defesa-execucao-bancaria/",
+    "titulo": "Defesa em execução bancária",
+    "resumo": "Empresa executada pelo banco, com risco de bloqueio da conta e penhora de bens? Entenda o processo, o que juntar e como organizar defesa e negociação.",
+    "prioridade": "0.9"
+  },
+  {
+    "path": "/metodo-3-tempos/",
+    "titulo": "Método em 3 tempos",
+    "resumo": "Passado, presente e futuro: o que já foi cobrado, o que fazer agora e como proteger o que você construiu. Conheça o método de Italo Bezerra para dívida bancária.",
+    "prioridade": "0.8"
+  }
+]
