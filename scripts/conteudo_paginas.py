@@ -381,7 +381,7 @@ def carro(conferir):
         ("Vale revisar o contrato de financiamento do veículo?",
          "<p>Vale conferir. A análise olha a taxa de juros contratada e a cobrada, o custo efetivo total (CET), tarifas e seguros embutidos. Se houver cobrança sem base no contrato ou acima do que a Justiça aceita, isso entra na defesa e na negociação. Você pode fazer uma primeira conta no <a href=\"/financiamento/\">simulador de financiamento</a>.</p>"),
         ("O carro é meu instrumento de trabalho. Isso muda alguma coisa?",
-         f"<p>Pode mudar o plano: quando o veículo sustenta a renda da família ou a operação da empresa, protegê-lo vira prioridade na ordem das decisões. Se isso muda a decisão do juiz depende do caso {CF}.</p>"),
+         f"<p>Pode mudar o plano: quando o veículo sustenta a renda da família ou a operação da empresa, protegê-lo vira prioridade na ordem das decisões. Como isso pesa no processo depende do caso.</p>"),
     ]
     corpo = (hero(
         "Busca e apreensão · Veículo", "Chegou a notificação e o carro de trabalho está em risco?",
