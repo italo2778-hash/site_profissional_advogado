@@ -147,7 +147,7 @@ def pagina(p, paginas):
     link = wa(p["origem"])
     grafo = [ESCRITORIO, PESSOA, {"@type": "WebPage", "@id": url, "url": url, "name": p["title"], "description": p["description"],
                                    "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": NOME}}]
-    if p["path"] != "/":
+    if p["path"] != "/" and p.get("servico"):
         grafo.append({"@type": "Service", "@id": url + "#servico", "name": p["servico"], "serviceType": p["servico"],
                       "provider": {"@id": SITE + "/#escritorio"}, "areaServed": {"@type": "Country", "name": "Brasil"}, "url": url})
         grafo.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -210,8 +210,19 @@ def main():
         destino = os.path.join(RAIZ, p["path"].strip("/"), "index.html") if p["path"] != "/" else os.path.join(RAIZ, "index.html")
         os.makedirs(os.path.dirname(destino), exist_ok=True)
         open(destino, "w", encoding="utf-8").write(pagina(p, paginas))
+    # página 404 (endereços removidos ou digitados errado), fora do sitemap
+    p404 = {"path": "/404/", "menu": "Página não encontrada", "origem": "página não encontrada",
+            "title": "Página não encontrada | Italo Bezerra, advogado bancário", "og_title": "Página não encontrada",
+            "description": "Esta página não existe mais. Veja os atendimentos para dívida bancária de empresas e pessoas.", "servico": "",
+            "corpo": '<section class="hero"><div class="c"><div><span class="eb">Página não encontrada</span><h1>Esta página não existe mais</h1>'
+                     '<p class="sub">O conteúdo pode ter mudado de endereço. Veja abaixo os atendimentos ou volte para o início.</p>'
+                     '<div class="acts"><a class="btn bp" href="/">Ir para o início</a><a class="btn bo" href="/blog/">Ver o blog</a></div></div></div></section>'}
+    html404 = pagina(p404, paginas).replace('<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">', '<meta name="robots" content="noindex">')
+    html404 = html404.replace(f'<link rel="canonical" href="{SITE}/404/">\n', "")
+    open(os.path.join(RAIZ, "404.html"), "w", encoding="utf-8").write(html404)
     # lista lida pelo build_blog.py para o sitemap e o llms.txt
-    lista = [{"path": p["path"], "titulo": p["menu"], "resumo": p["description"], "prioridade": p.get("prioridade", "0.8")} for p in paginas]
+    lista = [{"path": p["path"], "titulo": p["menu"], "menu": p["menu"], "grupo": p.get("grupo", ""), "resumo": p["description"],
+              "prioridade": p.get("prioridade", "0.8")} for p in paginas]
     json.dump(lista, open(os.path.join(RAIZ, "scripts", "paginas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("Geradas", len(paginas), "páginas:", ", ".join(p["path"] for p in paginas))
 

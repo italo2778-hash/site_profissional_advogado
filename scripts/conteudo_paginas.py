@@ -154,7 +154,7 @@ def paginas(conferir):
         + secao("situacoes", "Situações em que a empresa se reconhece", "Se uma delas é a sua, o primeiro passo é entender o que foi assinado, antes de assinar mais alguma coisa.", situacoes)
         + secao("metodo", "Método em 3 tempos", "Você recebe um plano: o que já foi cobrado, o que fazer agora e como proteger o que você construiu.", metodo_home, alt=True)
         + secao("servicos", "Como posso ajudar sua empresa", "Negociação e gestão do passivo, defesa contra cobranças e execuções, revisão de contratos e juros, planejamento financeiro e proteção patrimonial.", servicos
-                + '<p class="fonte">Também atendo pessoa física em <a href="/conta-bloqueada-servidor/" style="text-decoration:underline">conta bloqueada de servidor</a>, <a href="/financiamento/" style="text-decoration:underline">financiamento de veículo</a> e outras dívidas bancárias.</p>')
+                + '<p class="fonte">Também atendo pessoa física em <a href="/conta-bloqueada-servidor/" style="text-decoration:underline">conta bloqueada de servidor</a>, <a href="/busca-e-apreensao/" style="text-decoration:underline">busca e apreensão de veículo</a> e outras dívidas bancárias.</p>')
         + secao("atendimento", "Como funciona o atendimento", "Três passos, nesta ordem.", ATENDIMENTO, alt=True)
         + sobre
         + secao("duvidas", "Perguntas frequentes", "", "__FAQ__")
@@ -328,7 +328,7 @@ def paginas(conferir):
 
 def extras(conferir):
     """Páginas secundárias (pessoa física). Não mudam o foco da home nem o menu principal."""
-    return [servidor(conferir)]
+    return [servidor(conferir), carro(conferir)]
 
 
 def servidor(conferir):
@@ -370,4 +370,44 @@ def servidor(conferir):
         "description": "Servidor com conta bloqueada, salário retido ou margem tomada pelo consignado? Entenda de onde vem o bloqueio, o prazo para agir e o que juntar.",
         "servico": "Desbloqueio de conta e salário de servidor público", "faq": faq, "corpo": corpo,
         "fecho_titulo": "Conta bloqueada? Me conta o que aconteceu",
+    }
+
+
+def carro(conferir):
+    CF = conferir()
+    faq = [
+        ("Recebi notificação de busca e apreensão. Quanto tempo eu tenho?",
+         "<p>Depende do ponto em que o caso está, e por isso o documento importa. A notificação serve para comprovar o atraso e costuma vir antes do processo. Se o juiz der a liminar e o veículo for apreendido, a lei do financiamento com alienação fiduciária (Decreto-Lei 911/1969, art. 3º) prevê 5 dias para pagar a dívida pendente e 15 dias para apresentar defesa, contados da apreensão. Não espere o carro ser levado para procurar orientação.</p>"),
+        ("Vale revisar o contrato de financiamento do veículo?",
+         "<p>Vale conferir. A análise olha a taxa de juros contratada e a cobrada, o custo efetivo total (CET), tarifas e seguros embutidos. Se houver cobrança sem base no contrato ou acima do que a Justiça aceita, isso entra na defesa e na negociação. Você pode fazer uma primeira conta no <a href=\"/financiamento/\">simulador de financiamento</a>.</p>"),
+        ("O carro é meu instrumento de trabalho. Isso muda alguma coisa?",
+         f"<p>Pode mudar o plano: quando o veículo sustenta a renda da família ou a operação da empresa, protegê-lo vira prioridade na ordem das decisões. Se isso muda a decisão do juiz depende do caso {CF}.</p>"),
+    ]
+    corpo = (hero(
+        "Busca e apreensão · Veículo", "Chegou a notificação e o carro de trabalho está em risco?",
+        "Para quem tem financiamento de veículo atrasado ou já recebeu notificação de busca e apreensão. Analiso o contrato, o extrato e a notificação para montar a defesa ou a negociação.",
+        ["A parcela do carro atrasou dois meses.", "Chegou uma carta do banco com aviso de recebimento.", "E o carro é o que leva você para o trabalho."],
+        crumb="Busca e apreensão de veículo", secundario=("/financiamento/", "Simular meu financiamento"))
+        + secao("etapas", "Como a busca e apreensão costuma andar", "Saber em que etapa você está muda o que dá para fazer.",
+                '<ol class="steps"><li><h3>Atraso e notificação</h3><p>O banco comprova o atraso, em geral por carta com aviso de recebimento.</p></li>'
+                '<li><h3>Processo e liminar</h3><p>O banco pede ao juiz a busca e apreensão. Se o juiz conceder, o veículo pode ser recolhido.</p></li>'
+                '<li><h3>Prazos depois da apreensão</h3><p>A lei prevê 5 dias para pagar a dívida pendente e 15 dias para a defesa.</p></li></ol>'
+                '<p class="fonte">Fonte: Decreto-Lei 911/1969, arts. 2º e 3º.</p>')
+        + secao("tempos", "Seu financiamento em 3 tempos", "", tempos(
+            ("O que foi assinado?", ["Taxa, CET, tarifas e seguros", "Total já pago até hoje", "Renegociações anteriores"]),
+            ("Qual é o risco real?", ["Parcelas em atraso", "Notificação ou processo", "O carro na renda da família ou da empresa"]),
+            ("Qual a ordem certa?", ["Defesa quando houver fundamento", "Negociação com estratégia", "Cenários sem promessa de prazo ou resultado"]),
+        ), alt=True)
+        + secao("juntar", "O que juntar", "",
+                checklist("Separe estes documentos", ["Contrato de financiamento", "Extrato ou carnê com as parcelas pagas", "A notificação recebida e o envelope", "Número do processo, se já houver", "Propostas do banco por escrito"]))
+        + secao("ler", "Leia também", "", ligacao("Simulador", "Simule seu financiamento de veículo", "/financiamento/", "simulador")
+                + '<div style="height:12px"></div>' + ligacao("Artigo", "O que é CET (Custo Efetivo Total)", ART_CET, "artigo cet"), alt=True)
+        + secao("duvidas", "Perguntas sobre busca e apreensão", "", "__FAQ__"))
+    return {
+        "path": "/busca-e-apreensao/", "menu": "Busca e apreensão de veículo", "grupo": "outros", "origem": "página carro", "prioridade": "0.7",
+        "title": "Busca e apreensão de veículo: o que fazer | Italo Bezerra, advogado",
+        "og_title": "Notificação de busca e apreensão: o que fazer agora",
+        "description": "Financiamento de veículo atrasado ou notificação de busca e apreensão? Entenda as etapas, os prazos da lei e o que juntar para a defesa ou a negociação.",
+        "servico": "Defesa em busca e apreensão de veículo", "faq": faq, "corpo": corpo,
+        "fecho_titulo": "Carro em risco? Me conta o que aconteceu",
     }
