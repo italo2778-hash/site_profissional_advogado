@@ -339,9 +339,9 @@ def servidor(conferir):
         ("O consignado tomou minha margem. Tem o que analisar?",
          "<p>Tem. Dá para conferir se cada desconto no contracheque corresponde a um contrato que você assinou, se a taxa cobrada é a contratada, se entrou cartão consignado sem você pedir e se a soma respeita a margem que a lei do seu órgão permite. O limite da margem muda conforme a lei da União, do estado ou do município.</p>"),
         ("O salário pode ser penhorado?",
-         f"<p>Em regra, não: o CPC diz que salário e vencimentos são impenhoráveis (art. 833, IV), com exceções, como pensão alimentícia e valores acima de 50 salários mínimos por mês. O STJ já admitiu, em casos excepcionais, a penhora de parte do salário quando sobra o necessário para a pessoa viver {CF}. Por isso cada bloqueio precisa ser olhado com o documento na mão.</p>"),
+         f"<p>Em regra, não: o CPC diz que salário e vencimentos são impenhoráveis (art. 833, IV), com exceções, como pensão alimentícia e valores acima de 50 salários mínimos por mês. Por isso cada bloqueio precisa ser olhado com o documento na mão.</p>"),
         ("E se o próprio banco está descontando da minha conta?",
-         f"<p>Aí a análise é outra: depende do que você autorizou no contrato e de quanto do salário está sendo retido {CF}. Junte o contrato e os extratos dos últimos meses.</p>"),
+         f"<p>Aí a análise é outra: depende do que você autorizou no contrato e de quanto do salário está sendo retido. Junte o contrato e os extratos dos últimos meses.</p>"),
     ]
     corpo = (hero(
         "Servidor público · Conta e salário", "Conta bloqueada e salário que cai e não fica?",
