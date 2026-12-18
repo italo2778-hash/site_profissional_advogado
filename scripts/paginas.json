@@ -4,55 +4,23 @@
     "titulo": "Início",
     "menu": "Início",
     "grupo": "",
-    "resumo": "Dívida da empresa com o banco, Pronampe atrasado ou capital de giro pesando no caixa? Análise de contrato e extrato antes de qualquer proposta. Online em todo o Brasil.",
+    "resumo": "Advogado bancário em Teresina (PI), com atendimento online em todo o Brasil. Pronampe, capital de giro, execução, financiamento de veículo, consignado e conta bloqueada.",
     "prioridade": "1.0"
   },
   {
     "path": "/pronampe/",
-    "titulo": "Pronampe",
-    "menu": "Pronampe",
+    "titulo": "Pronampe, capital de giro e execução",
+    "menu": "Pronampe, capital de giro e execução",
     "grupo": "empresa",
-    "resumo": "Parcela do Pronampe atrasada ou proposta do banco para assinar? Entenda as regras do seu contrato, o que juntar e os cenários. Análise de contrato e extrato antes de qualquer proposta.",
+    "resumo": "Pronampe atrasado, capital de giro que não diminui ou empresa executada pelo banco? Eu analiso o contrato e o extrato da conta PJ e monto o plano para negociar e se defender.",
     "prioridade": "0.9"
   },
   {
-    "path": "/capital-de-giro/",
-    "titulo": "Capital de giro",
-    "menu": "Capital de giro",
-    "grupo": "empresa",
-    "resumo": "Capital de giro renovado várias vezes e a dívida não diminui? Descubra quanto a empresa já pagou antes de assinar de novo. Advogado bancário, online em todo o Brasil.",
+    "path": "/financiamento/",
+    "titulo": "Financiamento de veículo",
+    "menu": "Financiamento de veículo",
+    "grupo": "pessoa",
+    "resumo": "Simule em menos de um minuto se a taxa do seu financiamento passou da média do Banco Central. Revisão de contrato e defesa na busca e apreensão, online em todo o Brasil.",
     "prioridade": "0.9"
-  },
-  {
-    "path": "/defesa-execucao-bancaria/",
-    "titulo": "Defesa em execução bancária",
-    "menu": "Defesa em execução bancária",
-    "grupo": "empresa",
-    "resumo": "Empresa executada pelo banco, com risco de bloqueio da conta e penhora de bens? Entenda o processo, o que juntar e como organizar defesa e negociação.",
-    "prioridade": "0.9"
-  },
-  {
-    "path": "/metodo-3-tempos/",
-    "titulo": "Método em 3 tempos",
-    "menu": "Método em 3 tempos",
-    "grupo": "empresa",
-    "resumo": "Passado, presente e futuro: o que já foi cobrado, o que fazer agora e como proteger o que você construiu. Conheça o método de Italo Bezerra para dívida bancária.",
-    "prioridade": "0.8"
-  },
-  {
-    "path": "/conta-bloqueada-servidor/",
-    "titulo": "Conta bloqueada de servidor",
-    "menu": "Conta bloqueada de servidor",
-    "grupo": "outros",
-    "resumo": "Servidor com conta bloqueada, salário retido ou margem tomada pelo consignado? Entenda de onde vem o bloqueio, o prazo para agir e o que juntar.",
-    "prioridade": "0.7"
-  },
-  {
-    "path": "/busca-e-apreensao/",
-    "titulo": "Busca e apreensão de veículo",
-    "menu": "Busca e apreensão de veículo",
-    "grupo": "outros",
-    "resumo": "Financiamento de veículo atrasado ou notificação de busca e apreensão? Entenda as etapas, os prazos da lei e o que juntar para a defesa ou a negociação.",
-    "prioridade": "0.7"
   }
 ]
