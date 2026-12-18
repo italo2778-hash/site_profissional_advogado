@@ -23,23 +23,27 @@ Campos de cada post em posts.json:
   quick        "Resposta rápida": 40 a 70 palavras respondendo direto à pergunta
   image        (opcional) imagem de compartilhamento, caminho a partir da raiz (/blog/.../capa.jpg)
   related      slugs de artigos relacionados ("Leia também")
+  pagina       (opcional) página de atendimento ligada ao artigo, ex.: /pronampe/
+  pagina_titulo (opcional) texto do link para essa página
   body         HTML do texto. Use <h2> para seções e, para FAQ, um
                <h2>Perguntas frequentes</h2> seguido de pares <h3>pergunta</h3><p>resposta</p>.
 """
 import html, json, re, os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.italobezerraadvogado.com.br"
 NOME = "Italo Bezerra Advocacia"
 AUTOR = "Italo Bezerra"
-OAB = "OAB/PI 25603"
+OAB = "OAB/PI 25.603"
 WA = "https://wa.me/5586999765214"
 # O e-mail de contato fica fora do código: o GitHub Actions o lê do segredo SITE_EMAIL.
 # Para gerar o blog no computador, defina antes: export SITE_EMAIL="seu-email"
 EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 if not EMAIL:
     sys.exit("Defina a variável SITE_EMAIL com o e-mail de contato antes de gerar o blog.")
-IG = "https://www.instagram.com/italobezerraadvogado/"
+IG = "https://www.instagram.com/italobezerra_adv/"
 TT = "https://www.tiktok.com/@italobezerra.advogado"
 IMG_OG = SITE + "/contract-banner.jpg"
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -110,39 +114,55 @@ ESCRITORIO = {
     "telephone": "+55-86-99976-5214",
     "openingHours": "Mo-Fr 08:00-18:00",
     "areaServed": {"@type": "Country", "name": "Brasil"},
-    "knowsAbout": ["Direito Bancário", "Direito do Consumidor", "Direito de Família", "Superendividamento", "Revisão de contratos bancários"],
+    "knowsAbout": ["Direito Bancário", "Dívida bancária de empresas", "Pronampe", "Capital de giro", "Defesa em execução bancária", "Revisão de contratos bancários", "Superendividamento"],
     "sameAs": [IG, TT],
 }
 PESSOA = {
     "@type": "Person",
     "@id": SITE + "/#italo",
     "name": AUTOR,
-    "jobTitle": "Advogado",
+    "jobTitle": "Advogado bancário",
     "identifier": {"@type": "PropertyValue", "name": "OAB/PI", "value": "25603"},
     "url": SITE + "/",
     "image": SITE + "/lawyer-hero.jpg",
     "worksFor": {"@id": SITE + "/#escritorio"},
-    "knowsAbout": ["Direito Bancário", "Direito do Consumidor", "Superendividamento", "Contratos bancários"],
+    "knowsAbout": ["Direito Bancário", "Pronampe", "Capital de giro", "Execução bancária", "Direito do Consumidor"],
     "sameAs": [IG, TT],
 }
 
-NAV = """<header class="nav">
-  <div class="c">
-    <a class="logo" href="/blog/">Italo Bezerra Advocacia<small>blog</small></a>
-    <nav aria-label="Principal"><ul id="menu"><li><a href="/blog/">Publicações</a></li><li><a href="/">Site do escritório</a></li><li><a href="/#contato">Contato</a></li></ul></nav><button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
-    <a class="btn bp wpp" href="__WA__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</header>"""
+ASSINATURA = "Pague só o justo. Proteja o que você construiu."
 
-RODAPE = """<footer>
-  <div class="c">
-    <span class="logo">Italo Bezerra Advocacia</span>
-    <p>Direito Bancário, do Consumidor e de Família · OAB/PI 25603 · __EMAIL__ · Atendimento online em todo o Brasil</p>
-    <p>O conteúdo deste blog tem caráter informativo e educativo. Não constitui aconselhamento jurídico, não cria relação advogado-cliente nem promete resultado. Cada caso exige análise individual.</p>
-    <p>© <span id="ano"></span> Italo Bezerra Advocacia</p>
-  </div>
-</footer>
-<a class="wa wpp" href="__WA__" target="_blank" rel="noopener noreferrer" aria-label="Falar com Italo Bezerra pelo WhatsApp">WhatsApp</a>"""
+
+def _paginas():
+    arq = os.path.join(RAIZ, "scripts", "paginas.json")
+    return json.load(open(arq, encoding="utf-8")) if os.path.exists(arq) else []
+
+
+def NAV_HTML():
+    from build_paginas import nav
+    return nav("/blog/")
+
+
+def RODAPE_HTML(wa):
+    from build_paginas import rodape
+    return rodape(_paginas()) + f'\n<a class="wa wpp" href="{wa}" target="_blank" rel="noopener noreferrer" aria-label="Falar com Italo Bezerra pelo WhatsApp">WhatsApp</a>'
+
+
+# Página comercial ligada a cada tema do blog (artigo → página de serviço)
+PAGINA_TEMA = {
+    "Empresas": ("/metodo-3-tempos/", "Método em 3 tempos para a dívida da empresa"),
+    "Pequenos negócios": ("/pronampe/", "Pronampe e dívida da empresa com o banco"),
+    "Bloqueio de contas": ("/conta-bloqueada-servidor/", "Conta bloqueada e salário retido"),
+    "Contratos bancários": ("/capital-de-giro/", "Capital de giro e revisão de contratos"),
+}
+PAGINA_PADRAO = ("/metodo-3-tempos/", "Método em 3 tempos para dívida bancária")
+
+
+def pagina_servico(p):
+    url, rotulo = (p["pagina"], p.get("pagina_titulo", "Página de atendimento")) if p.get("pagina") else PAGINA_TEMA.get(p["tema"], PAGINA_PADRAO)
+    return (f'<a class="lig pag-servico" href="{url}" data-t="servico {e(p["tema"])}"><div><span>Atendimento</span><b>{e(rotulo)}</b></div>'
+            '<span class="more" style="font-size:14px">Ver como funciona →</span></a>')
+
 
 SCRIPT = """<script>
 document.getElementById("ano").textContent=new Date().getFullYear();
@@ -172,7 +192,7 @@ def pagina_post(p, todos):
     corpo, toc = prepara_corpo(p["body"])
     faq = extrai_faq(p["body"])
     titulo_head = f'{p["seo_title"]} | Italo Bezerra'
-    msg = f'Olá, li o artigo "{p["title"]}" no seu site e gostaria de uma orientação.'
+    msg = f'Olá, Dr. Italo. Li o artigo "{p["title"]}" no site e quero te contar o que aconteceu com minha dívida.'
     wa_post = WA + "?text=" + __import__("urllib.parse").parse.quote(msg)
     grafo = [
         ESCRITORIO,
@@ -221,7 +241,7 @@ def pagina_post(p, todos):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#2D2D2D">
+<meta name="theme-color" content="#1F1E1C">
 <title>{e(titulo_head)}</title>
 <meta name="description" content="{e(p["description"])}">
 <meta name="keywords" content="{e(", ".join(p["keywords"]))}">
@@ -246,11 +266,12 @@ def pagina_post(p, todos):
 {FONTES}
 {GTM_HEAD}
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
 {jsonld(grafo)}
 </head>
 <body>
 {GTM_BODY}
-{NAV.replace("__WA__", WA)}
+{NAV_HTML().replace("__WA__", WA)}
 <main>
 <article class="art">
 <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> › <a href="/blog/">Blog</a> › <span>{e(p["tema"])}</span></nav>
@@ -260,7 +281,9 @@ def pagina_post(p, todos):
 {toc_html}
 <div class="corpo">{corpo}
 {rel_inline}</div>
-<div class="autor"><img src="/lawyer-hero.jpg" alt="Italo Bezerra, advogado" width="76" height="76" loading="lazy"><p><b>{AUTOR} · {OAB}</b>Advogado com atuação em Direito Bancário, do Consumidor e de Família, com experiência em ações revisionais, superendividamento e análise de contratos bancários. Atendimento online em todo o Brasil. <a href="/#quem-somos">Conheça o escritório</a>.</p></div>
+{pagina_servico(p)}
+<p class="ass-post">{ASSINATURA}</p>
+<div class="autor"><img src="/lawyer-hero.jpg" alt="Italo Bezerra, advogado bancário" width="76" height="76" loading="lazy"><p><b>{AUTOR} · {OAB}</b>Advogado bancário em Teresina, com atendimento online em todo o Brasil. Trabalha com dívida bancária de empresas, como Pronampe, capital de giro e execução, e de quem depende do salário. <a href="/metodo-3-tempos/">Conheça o método em 3 tempos</a>.</p></div>
 <p class="aviso">Este texto tem caráter informativo e não constitui aconselhamento jurídico nem promessa de resultado. A análise de cada caso depende dos documentos e das circunstâncias concretas. Última revisão em {data_br(p["modified"])}.</p>
 </article>
 </main>
@@ -268,11 +291,11 @@ def pagina_post(p, todos):
 <section class="end">
   <div class="c">
     <h2>Seu caso não está no texto?</h2>
-    <p>Cada situação tem detalhes próprios. Conte o que aconteceu e o escritório orienta os próximos passos.</p>
-    <a class="btn bl wpp" href="{wa_post}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+    <p>Antes de qualquer proposta, analiso seu contrato e seu extrato. A conversa é sigilosa e sem julgamento.</p>
+    <a class="btn bl wpp" href="{wa_post}" target="_blank" rel="noopener noreferrer">Me conta o que aconteceu</a>
   </div>
 </section>
-{RODAPE.replace("__WA__", wa_post).replace("__EMAIL__", EMAIL)}
+{RODAPE_HTML(wa_post)}
 {SCRIPT.replace("__EXTRA__", "")}
 </body>
 </html>
@@ -287,9 +310,9 @@ def pagina_lista(posts):
     feat = (f'<a class="feat" id="dest" href="/blog/{destaque["slug"]}/"><div class="tx"><span class="meta">Em destaque · {e(destaque["tipo"])} · {e(destaque["tema"])}</span>'
             f'<h2>{e(destaque["title"])}</h2><p>{e(destaque["summary"])}</p><span class="more">Ler agora</span></div>'
             f'<div class="side"><div><b>{minutos(destaque)}</b><span>minutos de leitura<br>{data_br(destaque["date"])}</span></div></div></a>')
-    chips = "".join(f'<button type="button" data-f="{c}" aria-pressed="{str(i == 0).lower()}">{c}</button>' for i, c in enumerate(["Todos"] + TIPOS))
+    chips = "".join(f'<button type="button" data-f="{c}" aria-pressed="{str(i == 0).lower()}">{c}</button>' for i, c in enumerate(["Todos"] + [t for t in TIPOS if any(p["tipo"] == t for p in posts)]))
     url = SITE + "/blog/"
-    desc = "Artigos em linguagem simples sobre Direito Bancário, do Consumidor e superendividamento: CET, golpe do Pix, financiamento, alienação fiduciária e mais."
+    desc = "Artigos em linguagem simples sobre dívida bancária: Pronampe, capital de giro, execução, bloqueio de conta, CET, juros e golpes. Por Italo Bezerra, advogado bancário."
     grafo = [
         ESCRITORIO,
         PESSOA,
@@ -312,15 +335,15 @@ def pagina_lista(posts):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#2D2D2D">
-<title>Blog de Direito Bancário e do Consumidor | {NOME}</title>
+<meta name="theme-color" content="#1F1E1C">
+<title>Blog de Direito Bancário: dívida de empresa, Pronampe e juros | Italo Bezerra</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{NOME}">
-<meta property="og:title" content="Blog de Direito Bancário e do Consumidor | {NOME}">
+<meta property="og:title" content="Blog de Direito Bancário | Italo Bezerra">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{IMG_OG}">
@@ -328,23 +351,24 @@ def pagina_lista(posts):
 {FONTES}
 {GTM_HEAD}
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
 {jsonld(grafo)}
 </head>
 <body>
 {GTM_BODY}
-{NAV.replace("__WA__", WA)}
+{NAV_HTML().replace("__WA__", WA)}
 <main>
-<section class="bh"><div class="c"><h1>Notas de quem trabalha com banco, contrato e dívida todos os dias.</h1><p>Artigos explicativos em linguagem simples, atualizações da minha trajetória e bastidores da advocacia. Um caderno público que cresce com o tempo.</p><div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">{chips}</div></div></section>
+<section class="bh"><div class="c"><h1>Notas de quem trabalha com banco, contrato e dívida todos os dias.</h1><p>Artigos em linguagem simples sobre dívida com banco, para empresas e para quem depende do salário. Cada texto deixa uma coisa útil para você fazer hoje.</p><div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">{chips}</div></div></section>
 <section class="sec"><div class="c">{feat}<div class="posts" id="lista" aria-live="polite">{"".join(card(p) for p in resto)}</div><p class="vazio" id="vazio" hidden>Ainda não há publicações neste tipo. Volte em breve.</p></div></section>
 </main>
 <section class="end">
   <div class="c">
     <h2>Seu caso não está nos textos?</h2>
-    <p>Cada situação tem detalhes próprios. Conte o que aconteceu e o escritório orienta os próximos passos.</p>
-    <a class="btn bl wpp" href="{WA}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+    <p>Antes de qualquer proposta, analiso seu contrato e seu extrato. A conversa é sigilosa e sem julgamento.</p>
+    <a class="btn bl wpp" href="{WA}" target="_blank" rel="noopener noreferrer">Me conta o que aconteceu</a>
   </div>
 </section>
-{RODAPE.replace("__WA__", WA).replace("__EMAIL__", EMAIL)}
+{RODAPE_HTML(WA)}
 {SCRIPT.replace("__EXTRA__", extra)}
 </body>
 </html>
@@ -383,7 +407,7 @@ def main():
     rb += f"Sitemap: {SITE}/sitemap.xml\n"
     open(os.path.join(RAIZ, "robots.txt"), "w", encoding="utf-8").write(rb)
     # llms.txt
-    ll = f"# {NOME}\n\n> Escritório de advocacia de {AUTOR} ({OAB}), com atuação em Direito Bancário, do Consumidor e de Família. Atendimento online em todo o Brasil. Contato: {EMAIL}, WhatsApp +55 86 99976-5214.\n\n"
+    ll = f"# {NOME}\n\n> {AUTOR} ({OAB}) é advogado bancário em Teresina (PI), com atendimento online em todo o Brasil. Foco em dívida bancária de empresas (Pronampe, capital de giro, defesa em execução) com o método em 3 tempos; atende também pessoa física em conta bloqueada e busca e apreensão de veículo. Contato: {EMAIL}, WhatsApp +55 86 99976-5214.\n\n"
     ll += "O conteúdo do blog é informativo, em linguagem simples, escrito pelo advogado. Não substitui a análise de um caso concreto.\n\n## Páginas principais\n\n"
     ll += "".join(f'- [{pg["titulo"]}]({SITE}{pg["path"]}): {pg["resumo"]}\n' for pg in paginas)
     ll += f"- [Simulador de financiamento de veículos]({SITE}/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.\n- [Blog]({SITE}/blog/): artigos sobre dívida bancária de empresas, Pronampe, capital de giro, contratos bancários e golpes.\n\n## Artigos\n\n"
