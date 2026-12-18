@@ -82,7 +82,7 @@ def paginas(conferir):
         ("Sou avalista da dívida da empresa. Isso muda o meu risco?",
          "<p>Muda. Quem assina como avalista responde pela dívida junto com a empresa, e o banco pode cobrar o avalista diretamente, inclusive na Justiça. Por isso o aval precisa entrar no plano desde o início: ele define o que está em risco além do caixa da empresa.</p>"),
         ("O banco pode bloquear a conta da empresa?",
-         f"<p>Quando a dívida vira processo de execução, o juiz pode mandar bloquear valores nas contas da empresa e, em alguns casos, dos avalistas. Entender o contrato e o ponto em que a cobrança está é o que permite agir antes.</p>"),
+         "<p>Quando a dívida vira processo de execução, o banco pode pedir ao juiz o bloqueio de valores nas contas da empresa e dos sócios que assinaram como avalistas. Se houver suspeita de fraude, o banco também pode pedir a desconsideração da personalidade jurídica, para alcançar o patrimônio dos sócios. Além disso, alguns contratos trazem cláusulas que permitem ao próprio banco debitar valores da conta da empresa. Entender o contrato e o ponto em que a cobrança está é o que permite agir antes.</p>"),
         ("Negociar significa parar de pagar?",
          "<p>Não existe uma regra geral. Parar de pagar tem consequências: juros de atraso, negativação, execução e bloqueio. Qualquer decisão sobre o que pagar primeiro é individual, tomada no atendimento, com o contrato e o caixa da empresa na mesa.</p>"),
         ("Você atende online? Como funciona o primeiro contato?",
@@ -165,9 +165,9 @@ def paginas(conferir):
     # ------------------------------------------------------------- PRONAMPE
     pron_faq = [
         ("Quais são as regras do Pronampe hoje?",
-         "<p>Pela Lei 13.999/2020, com as mudanças posteriores, o Pronampe é uma linha para microempresas e empresas de pequeno porte, com juros de no máximo a Selic mais 6% ao ano, prazo total de até 72 meses e carência de até 12 meses, e valor de até 30% da receita bruta do ano anterior. O contrato do seu Pronampe pode ter condições diferentes conforme a data em que foi assinado.</p><p class=\"fonte\">Fonte: Lei 13.999/2020, arts. 2º e 3º, texto compilado no Planalto, consultado em 18/12/2026.</p>"),
+         "<p>Pela Lei 13.999/2020, com as mudanças posteriores, o Pronampe é uma linha para microempresas e empresas de pequeno porte, com juros de no máximo a Selic mais 6% ao ano, prazo total de até 72 meses e carência de até 12 meses, e valor de até 30% da receita bruta do ano anterior, com limite de R$ 250 mil por empresa. O contrato do seu Pronampe pode ter condições diferentes conforme a data em que foi assinado.</p><p class=\"fonte\">Fonte: Lei 13.999/2020, arts. 2º e 3º, texto compilado no Planalto, consultado em 18/12/2026.</p>"),
         ("Posso renegociar um Pronampe atrasado?",
-         f"<p>O banco pode propor renegociação, e cada instituição tem sua política. Entre maio e agosto de 2026 uma medida provisória (MP 1.355/2026) abriu condições especiais, mas ela perdeu a validade em 31/08/2026. Quem renegociou nesse período mantém o que contratou. Para pedidos novos, confira com o banco quais regras está aplicando e peça tudo por escrito.</p>"),
+         f"<p>O banco pode propor renegociação, e cada instituição tem sua política. Entre maio e agosto de 2026 uma medida provisória (MP 1.355/2026) abriu condições especiais, mas ela perdeu a validade em 31/08/2026, e o programa voltou às regras de antes: prazo total de até 72 meses e carência de até 12 meses. Quem renegociou nesse período mantém o que contratou. Até 18/12/2026 não houve regra nova de renegociação. Peça ao banco a proposta por escrito.</p>"),
         ("O que acontece se eu não pagar o Pronampe?",
          "<p>O banco segue a cobrança como em qualquer empréstimo: juros de atraso, negativação e, depois, cobrança na Justiça. O Pronampe tem garantia de um fundo público (FGO), mas essa garantia protege o banco: quando o fundo paga o banco, a dívida da empresa continua existindo e segue sendo cobrada.</p>"),
         ("Meu Pronampe tem aval. Quem responde?",
@@ -181,9 +181,9 @@ def paginas(conferir):
         + secao("o-que-e", "O que o Pronampe tem de diferente", "É crédito com regra própria em lei. Por isso, o primeiro passo é saber quais regras valem para o seu contrato.",
                 '<div class="g3">'
                 + '<div class="card"><h3>Juros com teto em lei</h3><p>No máximo a Selic mais 6% ao ano. Quando a Selic sobe, a parcela pode subir junto.</p></div>'
-                + '<div class="card"><h3>Prazo e carência</h3><p>Prazo total de até 72 meses e carência de até 12 meses, conforme a regulamentação e a data do contrato.</p></div>'
+                + '<div class="card"><h3>Prazo, carência e valor</h3><p>Prazo total de até 72 meses, carência de até 12 meses e até 30% da receita bruta do ano anterior, com limite de R$ 250 mil por empresa.</p></div>'
                 + '<div class="card"><h3>Garantia do fundo</h3><p>O FGO garante o banco. Se ele paga o banco, a dívida da empresa continua sendo cobrada.</p></div>'
-                + '</div><p class="fonte">Fonte: Lei 13.999/2020, arts. 2º, 3º, 4º e 6º (texto compilado no Planalto), consultado em 18/12/2026. Regras de contratos antigos podem ser diferentes.</p>')
+                + '</div><p class="fonte">Fonte: Lei 13.999/2020, arts. 2º, 3º, 4º e 6º (texto compilado no Planalto), e regras do programa, consultadas em 18/12/2026. Regras de contratos antigos podem ser diferentes.</p>')
         + secao("tempos", "Seu Pronampe em 3 tempos", "", tempos(
             ("O que foi assinado?", ["Data de contratação e regras daquela época", "Taxa, prazo, carência e CET", "Garantia pessoal e quem assinou"]),
             ("Onde a cobrança está?", ["Parcelas em atraso e há quanto tempo", "Negativação, notificação ou processo", "Quanto o caixa aguenta de verdade"]),
