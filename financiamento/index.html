@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700;900&family=JetBrains+Mono:wght@400&family=Raleway:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   >
 
@@ -63,13 +63,13 @@
       --soft-brown: #E9E0D7;
       --dark-brown: #59442F;
 
-      --display-font: "Cormorant Garamond", Georgia, serif;
-      --heading-font: "Cormorant Garamond", Georgia, serif;
-      --body-font: "Raleway", Arial, sans-serif;
+      --display-font: "Plus Jakarta Sans", system-ui, Arial, sans-serif;
+      --heading-font: "Plus Jakarta Sans", system-ui, Arial, sans-serif;
+      --body-font: "Inter", system-ui, Arial, sans-serif;
       --mono-font: "JetBrains Mono", monospace;
 
       --container: 1160px;
-      --radius: 4px;
+      --radius: 14px;
       --shadow: 0 12px 35px rgba(45, 45, 45, 0.10);
     }
 
@@ -268,7 +268,7 @@
       max-width: 760px;
       font-family: var(--display-font);
       font-size: 56px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 0.98;
       letter-spacing: -0.02em;
     }
@@ -711,7 +711,7 @@
       margin: 0 auto;
       font-family: var(--display-font);
       font-size: 48px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1;
     }
 
@@ -2105,6 +2105,12 @@
     }
 
   </style>
+  <style>
+    /* visual unificado com o restante do site (dez/2026) */
+    .btn{border-radius:999px;font-weight:600;letter-spacing:0}
+    .btn:hover{transform:translateY(-1px)}
+    h1,h2,h3,.hero-title{letter-spacing:-.03em}
+  </style>
 </head>
 
 <body>
@@ -2426,7 +2432,7 @@
         </div>
 
         <div class="perfis">
-          <a class="perfil js-cta" data-local="instagram" href="https://www.instagram.com/italobezerraadvogado/" target="_blank" rel="noopener noreferrer">
+          <a class="perfil js-cta" data-local="instagram" href="https://www.instagram.com/italobezerra_adv/" target="_blank" rel="noopener noreferrer">
             <img class="perfil-foto" src="./italo-bezerra.jpg" alt="" width="64" height="64" loading="lazy">
             <span class="perfil-info"><strong>@italobezerraadvogado</strong><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram · posts e reels</span></span>
             <span class="perfil-btn">Seguir</span>
@@ -2495,7 +2501,7 @@
     aria-label="Falar com um advogado pelo WhatsApp"
   >
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.8c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.95 1.03 1.05-3.84-.27-.4A10.73 10.73 0 0 1 5.27 16c0-5.94 4.83-10.77 10.77-10.77 5.93 0 10.75 4.83 10.75 10.77 0 5.94-4.82 10.8-10.75 10.8Zm5.9-8.06c-.32-.16-1.91-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.65.15-.14.32-.38.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
-    <span class="wf-label">Falar com um advogado</span>
+    <span class="wf-label">WhatsApp</span>
   </a>
 
   <script>

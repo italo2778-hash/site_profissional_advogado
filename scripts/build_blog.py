@@ -102,7 +102,7 @@ GTM_HEAD = """<script>
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGFQX7LF');
 </script>"""
 GTM_BODY = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGFQX7LF" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>'
-FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700;900&family=JetBrains+Mono:wght@400&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">'
+FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">'
 
 ESCRITORIO = {
     "@type": "LegalService",
@@ -144,18 +144,17 @@ def NAV_HTML():
 
 
 def RODAPE_HTML(wa):
-    from build_paginas import rodape
-    return rodape(_paginas()) + f'\n<a class="wa wpp" href="{wa}" target="_blank" rel="noopener noreferrer" aria-label="Falar com Italo Bezerra pelo WhatsApp">WhatsApp</a>'
+    from build_paginas import rodape, flutuante
+    return rodape() + "\n" + flutuante(wa)
 
 
 # Página comercial ligada a cada tema do blog (artigo → página de serviço)
 PAGINA_TEMA = {
-    "Empresas": ("/metodo-3-tempos/", "Método em 3 tempos para a dívida da empresa"),
-    "Pequenos negócios": ("/pronampe/", "Pronampe e dívida da empresa com o banco"),
-    "Bloqueio de contas": ("/conta-bloqueada-servidor/", "Conta bloqueada e salário retido"),
-    "Contratos bancários": ("/capital-de-giro/", "Capital de giro e revisão de contratos"),
+    "Empresas": ("/pronampe/", "Pronampe, capital de giro e empresa executada"),
+    "Pequenos negócios": ("/pronampe/", "Pronampe, capital de giro e empresa executada"),
+    "Contratos bancários": ("/pronampe/", "Revisão de contratos de empresa com o banco"),
 }
-PAGINA_PADRAO = ("/metodo-3-tempos/", "Método em 3 tempos para dívida bancária")
+PAGINA_PADRAO = ("/#atuacao", "Veja todos os atendimentos")
 
 
 def pagina_servico(p):
@@ -172,7 +171,7 @@ mb.addEventListener("click",function(){mb.setAttribute("aria-expanded",nv.classL
 nv.querySelectorAll("ul a").forEach(function(a){a.addEventListener("click",fecha)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fecha()});
 window.addEventListener("resize",function(){if(innerWidth>1000)fecha()});
-document.querySelectorAll(".wpp").forEach(function(a){a.addEventListener("click",function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"clique_whatsapp",local:a.className.indexOf("wa")>-1&&a.className.indexOf("btn")<0?"flutuante":"pagina"});});});
+document.querySelectorAll(".wpp").forEach(function(a){a.addEventListener("click",function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"clique_whatsapp",local:a.classList.contains("wa")?"flutuante":(a.closest(".nav")?"menu":"pagina")});});});
 __EXTRA__
 </script>"""
 
@@ -283,7 +282,7 @@ def pagina_post(p, todos):
 {rel_inline}</div>
 {pagina_servico(p)}
 <p class="ass-post">{ASSINATURA}</p>
-<div class="autor"><img src="/lawyer-hero.jpg" alt="Italo Bezerra, advogado bancário" width="76" height="76" loading="lazy"><p><b>{AUTOR} · {OAB}</b>Advogado bancário em Teresina, com atendimento online em todo o Brasil. Trabalha com dívida bancária de empresas, como Pronampe, capital de giro e execução, e de quem depende do salário. <a href="/metodo-3-tempos/">Conheça o método em 3 tempos</a>.</p></div>
+<div class="autor"><img src="/lawyer-hero.jpg" alt="Italo Bezerra, advogado bancário" width="76" height="76" loading="lazy"><p><b>{AUTOR} · {OAB}</b>Advogado bancário em Teresina, com atendimento online em todo o Brasil. Atende pequenas empresas com Pronampe, capital de giro e execução, e pessoas com financiamento, consignado, cartão e conta bloqueada. <a href="/#sobre">Conheça a trajetória do Italo</a>.</p></div>
 <p class="aviso">Este texto tem caráter informativo e não constitui aconselhamento jurídico nem promessa de resultado. A análise de cada caso depende dos documentos e das circunstâncias concretas. Última revisão em {data_br(p["modified"])}.</p>
 </article>
 </main>
@@ -407,7 +406,7 @@ def main():
     rb += f"Sitemap: {SITE}/sitemap.xml\n"
     open(os.path.join(RAIZ, "robots.txt"), "w", encoding="utf-8").write(rb)
     # llms.txt
-    ll = f"# {NOME}\n\n> {AUTOR} ({OAB}) é advogado bancário em Teresina (PI), com atendimento online em todo o Brasil. Foco em dívida bancária de empresas (Pronampe, capital de giro, defesa em execução) com o método em 3 tempos; atende também pessoa física em conta bloqueada e busca e apreensão de veículo. Contato: {EMAIL}, WhatsApp +55 86 99976-5214.\n\n"
+    ll = f"# {NOME}\n\n> {AUTOR} ({OAB}) é advogado bancário em Teresina (PI), com atendimento online em todo o Brasil. Atende pequenas empresas (Pronampe, capital de giro, defesa em execução) e pessoas com dívida bancária (financiamento de veículo, consignado, cartão, cheque especial, conta bloqueada, golpe do Pix e negativação). Contato: {EMAIL}, WhatsApp +55 86 99976-5214.\n\n"
     ll += "O conteúdo do blog é informativo, em linguagem simples, escrito pelo advogado. Não substitui a análise de um caso concreto.\n\n## Páginas principais\n\n"
     ll += "".join(f'- [{pg["titulo"]}]({SITE}{pg["path"]}): {pg["resumo"]}\n' for pg in paginas)
     ll += f"- [Simulador de financiamento de veículos]({SITE}/financiamento/): quando um contrato de financiamento de veículo pode ser analisado.\n- [Blog]({SITE}/blog/): artigos sobre dívida bancária de empresas, Pronampe, capital de giro, contratos bancários e golpes.\n\n## Artigos\n\n"
